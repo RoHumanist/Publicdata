@@ -48,6 +48,8 @@ const SUB_TYPES: { value: SubscriptionType; label: string; desc: string }[] = [
   { value: "국민임대", label: "국민임대", desc: "저소득 대상 임대" },
   { value: "장기전세", label: "장기전세", desc: "전세금으로 장기 거주" },
   { value: "오피스텔", label: "오피스텔", desc: "조건 거의 없음" },
+  { value: "무순위", label: "무순위·잔여", desc: "계약 취소분, 남은 세대" },
+  { value: "민간임대", label: "민간임대", desc: "공공지원 민간임대 포함" },
 ];
 
 interface Props {

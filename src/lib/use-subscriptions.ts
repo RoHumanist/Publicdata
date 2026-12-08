@@ -3,6 +3,13 @@
 import useSWR from "swr";
 import type { Subscription } from "@/types/subscription";
 
+interface SubscriptionsResponse {
+  source: "live" | "sample";
+  fetchedAt: string;
+  failed: string[];
+  items: Subscription[];
+}
+
 const fetcher = (url: string) =>
   fetch(url).then((r) => {
     if (!r.ok) throw new Error(`API error: ${r.status}`);
@@ -10,7 +17,7 @@ const fetcher = (url: string) =>
   });
 
 export function useSubscriptions() {
-  const { data, error, isLoading } = useSWR<Subscription[]>(
+  const { data, error, isLoading } = useSWR<SubscriptionsResponse>(
     "/api/subscriptions",
     fetcher,
     {
@@ -20,7 +27,10 @@ export function useSubscriptions() {
   );
 
   return {
-    subscriptions: data ?? [],
+    subscriptions: data?.items ?? [],
+    isSample: data?.source === "sample",
+    isPartial: (data?.failed?.length ?? 0) > 0,
+    fetchedAt: data?.fetchedAt,
     isLoading,
     isError: !!error,
   };

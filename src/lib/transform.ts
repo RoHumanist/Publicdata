@@ -1,82 +1,93 @@
 /**
  * 공공데이터 API 응답 → 앱 Subscription 타입 변환
+ *
+ * 구분 값과 날짜 형식은 2026-12-08 실제 응답 기준이다.
+ * - APT: HOUSE_SECD 01(APT) + HOUSE_DTL_SECD 01(민영)/03(국민), HOUSE_SECD 10(신혼희망타운)
+ * - 도시형/오피스텔: HOUSE_DTL_SECD_NM 오피스텔/도시형생활주택/민간임대
+ * - 무순위(04), 불법행위 재공급(06), 임의공급(11), 공공지원민간임대(03)
+ * - 공공지원민간임대와 임의공급은 날짜가 YYYYMMDD로 온다.
  */
 
-import type { Subscription, SubscriptionType, SpecialType, UnitInfo } from "@/types/subscription";
-import type { ApiAptItem, ApiUnitItem } from "./api-client";
+import type {
+  Conditions,
+  Subscription,
+  SubscriptionType,
+  SpecialType,
+  UnitInfo,
+} from "@/types/subscription";
+import type { ApiNoticeItem, ApiUnitItem, NoticeKind, RawNotice } from "./api-client";
 
-/** 주택구분코드명 → 앱 유형 매핑 */
-function mapType(item: ApiAptItem): SubscriptionType {
-  const nm = item.HOUSE_DTL_SECD_NM ?? item.HOUSE_SECD_NM ?? "";
-
-  if (nm.includes("오피스텔")) return "오피스텔";
-  if (nm.includes("도시형")) return "오피스텔"; // 도시형은 오피스텔과 유사 취급
-  if (nm.includes("민간임대") || nm.includes("공공지원민간")) return "민간분양";
-  if (nm.includes("국민임대")) return "국민임대";
-  if (nm.includes("행복주택")) return "행복주택";
-  if (nm.includes("장기전세")) return "장기전세";
-
-  // 공공 vs 민간 구분
-  const secd = item.HOUSE_SECD ?? "";
-  if (secd === "01" || nm.includes("공공")) return "공공분양";
-
-  return "민간분양";
+/** "20261130" / "2026-11-30" → "2026-11-30", 없으면 undefined */
+export function normDate(v: unknown): string | undefined {
+  if (typeof v !== "string") return undefined;
+  const s = v.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (/^\d{8}$/.test(s)) return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
+  return undefined;
 }
 
-/** 주택명에서 특별공급 유형 추정 */
-function guessSpecialTypes(item: ApiAptItem): SpecialType[] {
-  const types: SpecialType[] = ["일반"];
-  const nm = (item.HOUSE_NM ?? "") + (item.HOUSE_DTL_SECD_NM ?? "");
+/** "37,600" / "88350" / 88350 → 숫자(만원), 모르면 0 */
+function toNumber(v: unknown): number {
+  if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+  if (typeof v !== "string") return 0;
+  const n = Number(v.replace(/,/g, "").trim());
+  return Number.isFinite(n) ? n : 0;
+}
 
-  if (nm.includes("신혼") || nm.includes("신혼희망")) types.push("신혼부부");
-  if (nm.includes("청년")) types.push("청년");
-  if (nm.includes("생애최초")) types.push("생애최초");
-  if (nm.includes("다자녀")) types.push("다자녀");
+/** 공고 종류 + 구분 코드 → 앱 유형 */
+function mapType(kind: NoticeKind, item: ApiNoticeItem): SubscriptionType {
+  if (kind === "remndr" || kind === "opt") return "무순위";
+  if (kind === "pvtrent") return "민간임대";
 
-  // 대부분의 APT는 신혼/생애최초/다자녀 특공이 있음
-  const subType = mapType(item);
-  if (subType === "민간분양" || subType === "공공분양") {
-    if (!types.includes("신혼부부")) types.push("신혼부부");
-    if (!types.includes("생애최초")) types.push("생애최초");
+  const dtl = item.HOUSE_DTL_SECD_NM ?? "";
+  if (kind === "urbty") {
+    return dtl.includes("민간임대") ? "민간임대" : "오피스텔";
   }
 
-  return types;
+  // APT
+  if (item.HOUSE_SECD === "10" || (item.HOUSE_SECD_NM ?? "").includes("신혼희망타운")) {
+    return "신혼희망타운";
+  }
+  return item.HOUSE_DTL_SECD === "03" || dtl.includes("국민") ? "공공분양" : "민간분양";
 }
 
-/** 지역명 추출 - 수도권(서울/경기/인천) */
-function parseRegion(item: ApiAptItem): string {
-  const area = item.SUBSCRPT_AREA_CODE_NM ?? "";
-  const addr = item.HSSPLY_ADRES ?? "";
-
-  const seoulMatch = addr.match(/서울(?:특별시)?\s*(\S+구)/);
-  if (seoulMatch) return `서울 ${seoulMatch[1]}`;
-
-  const gyeonggiMatch = addr.match(/경기(?:도)?\s*(\S+시)/);
-  if (gyeonggiMatch) return `경기 ${gyeonggiMatch[1]}`;
-
-  const incheonMatch = addr.match(/인천(?:광역시)?\s*(\S+구)/);
-  if (incheonMatch) return `인천 ${incheonMatch[1]}`;
-
-  if (area.includes("서울")) return "서울";
-  if (area.includes("경기")) return "경기";
-  if (area.includes("인천")) return "인천";
-
-  return area || "기타";
+/** 화면에 보여 줄 청약홈 원래 구분명 */
+function categoryLabel(kind: NoticeKind, item: ApiNoticeItem): string {
+  const secd = item.HOUSE_SECD_NM ?? "";
+  const dtl = item.HOUSE_DTL_SECD_NM ?? "";
+  if (kind === "apt") return [secd, dtl].filter(Boolean).join(" ");
+  if (kind === "urbty") return dtl || secd;
+  return secd;
 }
 
-/** 유형별 기본 조건 생성 */
-function buildConditions(item: ApiAptItem, subType: SubscriptionType) {
-  // 민간분양: 조건 느슨
+/** 지역명: 청약홈 시·도 약칭 + 주소의 시·군·구 (예: "서울 서초구", "충남 천안시") */
+function parseRegion(item: ApiNoticeItem): string {
+  const sido = (item.SUBSCRPT_AREA_CODE_NM ?? "").trim();
+  const tokens = (item.HSSPLY_ADRES ?? "").trim().split(/\s+/);
+  const second = tokens[1] ?? "";
+  if (sido && /[시군구]$/.test(second)) return `${sido} ${second}`;
+  return sido || "기타";
+}
+
+/** 민영주택 예치금 하한 (전용 85㎡ 이하 기준, 만원) */
+function minDepositFor(sido: string): number {
+  if (sido === "서울" || sido === "부산") return 300;
+  if (["인천", "대구", "광주", "대전", "울산"].includes(sido)) return 250;
+  return 200;
+}
+
+/** 유형별 기본 조건. 공고문을 읽은 값이 아니라 유형으로 넣은 기본값이다. */
+function buildConditions(item: ApiNoticeItem, subType: SubscriptionType): Conditions {
   if (subType === "민간분양") {
     return {
       needsAccount: true,
-      minDeposit: 300, // 서울 기준 최소 300만원
+      minDeposit: minDepositFor((item.SUBSCRPT_AREA_CODE_NM ?? "").trim()),
       needsHomeless: false,
       needsHouseholder: false,
+      notes: "예치금은 전용 85㎡ 이하 기준입니다. 면적이 크면 더 필요하니 공고문에서 확인하세요.",
     };
   }
 
-  // 공공분양: 소득/자산 기준
   if (subType === "공공분양") {
     return {
       needsAccount: true,
@@ -86,94 +97,163 @@ function buildConditions(item: ApiAptItem, subType: SubscriptionType) {
       needsHouseholder: false,
       incomeLimit: 100,
       assetLimit: 37900,
+      notes: "소득과 자산 기준은 공급 유형마다 다릅니다. 공고문에서 확인하세요.",
     };
   }
 
-  // 행복주택: 통장 불필요
-  if (subType === "행복주택") {
-    return {
-      needsAccount: false,
-      needsHomeless: true,
-      needsHouseholder: false,
-      incomeLimit: 100,
-      ageRange: { min: 19, max: 39 } as { min: number; max: number },
-    };
-  }
-
-  // 국민임대
-  if (subType === "국민임대") {
+  if (subType === "신혼희망타운") {
     return {
       needsAccount: true,
-      accountMonths: 6,
-      accountPayments: 6,
       needsHomeless: true,
       needsHouseholder: false,
-      incomeLimit: 70,
-      assetLimit: 37900,
+      notes: "신혼부부, 예비신혼부부, 한부모가족 대상입니다. 소득과 자산 기준은 공고문에서 확인하세요.",
     };
   }
 
-  // 오피스텔: 거의 무조건
-  if (subType === "오피스텔") {
+  if (subType === "무순위") {
     return {
       needsAccount: false,
       needsHomeless: false,
       needsHouseholder: false,
+      notes: "무순위와 임의공급은 공고마다 신청 자격(무주택 여부, 거주 지역)이 다릅니다. 공고문에서 확인하세요.",
     };
   }
 
-  // 기본값
+  if (subType === "민간임대") {
+    return {
+      needsAccount: false,
+      needsHomeless: false,
+      needsHouseholder: false,
+      notes: "임대주택입니다. 신청 자격은 공고마다 다르니 공고문에서 확인하세요.",
+    };
+  }
+
+  // 오피스텔, 도시형생활주택
   return {
-    needsAccount: true,
-    needsHomeless: true,
+    needsAccount: false,
+    needsHomeless: false,
     needsHouseholder: false,
   };
 }
 
-/** API 단건 → Subscription 변환 */
-export function transformApt(
-  item: ApiAptItem,
-  unitItems: ApiUnitItem[] = []
-): Subscription {
-  const subType = mapType(item);
+/** 주택형 응답 → UnitInfo */
+function transformUnit(kind: NoticeKind, u: ApiUnitItem): UnitInfo {
+  // 도시형/오피스텔, 공공지원민간임대: EXCLUSE_AR, TP, SUPLY_AMOUNT
+  if (kind === "urbty" || kind === "pvtrent") {
+    const special =
+      toNumber(u.SPSPLY_YGMN_HSHLDCO) +
+      toNumber(u.SPSPLY_NEW_MRRG_HSHLDCO) +
+      toNumber(u.SPSPLY_AGED_HSHLDCO);
+    const total = toNumber(u.SUPLY_HSHLDCO);
+    return {
+      area: Math.round(toNumber(u.EXCLUSE_AR) * 100) / 100,
+      price: toNumber(u.SUPLY_AMOUNT),
+      count: total,
+      typeName: (u.TP ?? "").toString().trim() || undefined,
+      ...(kind === "pvtrent"
+        ? { generalCount: toNumber(u.GNSPLY_HSHLDCO), specialCount: special }
+        : {}),
+    };
+  }
 
-  const units: UnitInfo[] = unitItems.map((u) => ({
-    area: Math.round(u.SUPLY_AR * 0.3025 * 10) / 10, // 공급면적 → 전용면적 대략 환산
-    price: u.LTTOT_TOP_AMOUNT ?? 0,
-    count: u.SUPLY_HSHLDCO ?? 0,
-  }));
+  // APT, 무순위, 임의공급: HOUSE_TY "084.9903C" = 전용면적 + 타입
+  const ty = (u.HOUSE_TY ?? "").toString().trim();
+  const m = ty.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const area = m ? Math.round(Number(m[1]) * 100) / 100 : 0;
+  const suffix = m ? m[2].trim() : "";
+  const general = toNumber(u.SUPLY_HSHLDCO);
+  const special = toNumber(u.SPSPLY_HSHLDCO);
+
+  return {
+    area,
+    price: toNumber(u.LTTOT_TOP_AMOUNT),
+    count: general + special,
+    typeName: area ? `${Math.floor(area)}${suffix}` : ty || undefined,
+    generalCount: general,
+    specialCount: special,
+  };
+}
+
+/** 주택형의 특별공급 세대수로 특별공급 유형을 정한다. (추정하지 않는다) */
+function specialTypesFrom(kind: NoticeKind, units: ApiUnitItem[]): SpecialType[] {
+  const fields: [string, SpecialType][] =
+    kind === "pvtrent"
+      ? [
+          ["SPSPLY_YGMN_HSHLDCO", "청년"],
+          ["SPSPLY_NEW_MRRG_HSHLDCO", "신혼부부"],
+        ]
+      : [
+          ["NWWDS_HSHLDCO", "신혼부부"],
+          ["LFE_FRST_HSHLDCO", "생애최초"],
+          ["MNYCH_HSHLDCO", "다자녀"],
+          ["OLD_PARNTS_SUPORT_HSHLDCO", "노부모부양"],
+          ["YGMN_HSHLDCO", "청년"],
+          ["NWBB_HSHLDCO", "신생아"],
+          ["INSTT_RECOMEND_HSHLDCO", "기관추천"],
+        ];
+
+  const types: SpecialType[] = ["일반"];
+  for (const [field, label] of fields) {
+    if (units.some((u) => toNumber(u[field]) > 0)) types.push(label);
+  }
+  return types;
+}
+
+/** 공고 한 건 → Subscription */
+export function transformNotice({ kind, item, units: rawUnits }: RawNotice): Subscription {
+  const subType = mapType(kind, item);
+
+  const units = rawUnits
+    .map((u) => transformUnit(kind, u))
+    .sort((a, b) => a.area - b.area);
+
+  const applyStart = normDate(item.RCEPT_BGNDE) ?? normDate(item.SUBSCRPT_RCEPT_BGNDE);
+  const applyEnd = normDate(item.RCEPT_ENDDE) ?? normDate(item.SUBSCRPT_RCEPT_ENDDE);
 
   return {
     id: `${item.HOUSE_MANAGE_NO}-${item.PBLANC_NO}`,
     name: item.HOUSE_NM ?? "이름 없음",
     type: subType,
+    category: categoryLabel(kind, item),
     region: parseRegion(item),
     address: item.HSSPLY_ADRES ?? "",
     totalUnits: item.TOT_SUPLY_HSHLDCO ?? 0,
-    units: units.length > 0 ? units : [{ area: 0, price: 0, count: item.TOT_SUPLY_HSHLDCO ?? 0 }],
+    units,
     schedule: {
-      announcementDate: item.RCRIT_PBLANC_DE || undefined,
-      specialStartDate: item.SPSPLY_RCEPT_BGNDE || undefined,
-      firstPriorityDate: item.GNRL_RNK1_CRSPAREA_RCPTDE || undefined,
-      secondPriorityDate: item.GNRL_RNK2_CRSPAREA_RCPTDE || undefined,
-      resultDate: item.PRZWNER_PRESNATN_DE || undefined,
-      contractStartDate: item.CNTRCT_CNCLS_BGNDE || undefined,
-      contractEndDate: item.CNTRCT_CNCLS_ENDDE || undefined,
+      announcementDate: normDate(item.RCRIT_PBLANC_DE),
+      applyStartDate: applyStart,
+      applyEndDate: applyEnd,
+      specialStartDate: normDate(item.SPSPLY_RCEPT_BGNDE),
+      firstPriorityDate: normDate(item.GNRL_RNK1_CRSPAREA_RCPTDE),
+      secondPriorityDate: normDate(item.GNRL_RNK2_CRSPAREA_RCPTDE),
+      resultDate: normDate(item.PRZWNER_PRESNATN_DE),
+      contractStartDate: normDate(item.CNTRCT_CNCLS_BGNDE),
+      contractEndDate: normDate(item.CNTRCT_CNCLS_ENDDE),
     },
     conditions: buildConditions(item, subType),
-    specialTypes: guessSpecialTypes(item),
-    sourceUrl: item.HMPG_ADRES || undefined,
+    specialTypes: specialTypesFrom(kind, rawUnits),
+    sourceUrl: item.PBLANC_URL || undefined,
+    homepageUrl: item.HMPG_ADRES || undefined,
     fetchedAt: new Date().toISOString(),
   };
 }
 
-/** 전체 변환 (단위정보 없이 기본 변환) */
-export function transformAll(items: ApiAptItem[]): Subscription[] {
-  return items
-    .map((item) => transformApt(item))
-    .filter((sub) => // 수도권만
-      sub.region.includes("서울") ||
-      sub.region.includes("경기") ||
-      sub.region.includes("인천")
-    );
+/** 접수가 아직 끝나지 않은 공고만 남긴다. 접수일을 모르면 당첨 발표일로 본다. */
+export function isOpen(sub: Subscription, today: string): boolean {
+  const last =
+    sub.schedule.applyEndDate ??
+    sub.schedule.secondPriorityDate ??
+    sub.schedule.firstPriorityDate ??
+    sub.schedule.specialStartDate ??
+    sub.schedule.resultDate;
+  return !!last && last >= today;
+}
+
+/** 한국 시간 기준 오늘 (YYYY-MM-DD) */
+export function todayKst(): string {
+  return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+export function transformAll(notices: RawNotice[]): Subscription[] {
+  return notices.map(transformNotice);
 }

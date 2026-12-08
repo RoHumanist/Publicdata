@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { MatchResult } from "@/lib/match";
-import { formatPrice, formatArea, dDay, formatDate } from "@/lib/format";
+import { formatPrice, dDay, formatDate } from "@/lib/format";
 
 const TYPE_COLORS: Record<string, { bg: string; text: string }> = {
   민간분양: { bg: "bg-blue-50", text: "text-blue-600" },
@@ -13,20 +13,34 @@ const TYPE_COLORS: Record<string, { bg: string; text: string }> = {
   국민임대: { bg: "bg-teal-50", text: "text-teal-600" },
   장기전세: { bg: "bg-cyan-50", text: "text-cyan-600" },
   오피스텔: { bg: "bg-gray-100", text: "text-gray-600" },
+  민간임대: { bg: "bg-indigo-50", text: "text-indigo-600" },
+  무순위: { bg: "bg-orange-50", text: "text-orange-600" },
 };
+
+/** 한국 시간 기준 오늘 (YYYY-MM-DD) */
+function todayKst(): string {
+  return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
 
 export default function SubscriptionCard({ result }: { result: MatchResult }) {
   const { sub, eligible, reasons } = result;
 
-  const nextDate =
+  const startDate =
+    sub.schedule.applyStartDate ??
     sub.schedule.specialStartDate ??
-    sub.schedule.firstPriorityDate ??
-    sub.schedule.resultDate;
+    sub.schedule.firstPriorityDate;
+  const endDate = sub.schedule.applyEndDate ?? startDate;
+  const today = todayKst();
+  const isApplying = !!startDate && !!endDate && startDate <= today && today <= endDate;
+  const nextDate = isApplying ? endDate : startDate ?? sub.schedule.resultDate;
 
-  const minPrice = Math.min(...sub.units.map((u) => u.price));
-  const maxPrice = Math.max(...sub.units.map((u) => u.price));
-  const minArea = Math.min(...sub.units.map((u) => u.area));
-  const maxArea = Math.max(...sub.units.map((u) => u.area));
+  // 값이 없는(0) 주택형은 범위 계산에서 뺀다
+  const prices = sub.units.map((u) => u.price).filter((p) => p > 0);
+  const areas = sub.units.map((u) => u.area).filter((a) => a > 0);
+  const minPrice = prices.length ? Math.min(...prices) : 0;
+  const maxPrice = prices.length ? Math.max(...prices) : 0;
+  const minArea = areas.length ? Math.min(...areas) : 0;
+  const maxArea = areas.length ? Math.max(...areas) : 0;
 
   const color = TYPE_COLORS[sub.type] ?? TYPE_COLORS.오피스텔;
 
@@ -45,6 +59,11 @@ export default function SubscriptionCard({ result }: { result: MatchResult }) {
             <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${color.bg} ${color.text}`}>
               {sub.type}
             </span>
+            {sub.category && sub.category !== sub.type && (
+              <span className="text-xs px-2 py-1 rounded-full bg-toss-gray-100 text-toss-gray-700">
+                {sub.category}
+              </span>
+            )}
             {!eligible && (
               <span className="text-xs px-2 py-1 rounded-full bg-toss-red/10 text-toss-red font-medium">
                 조건 불일치
@@ -53,7 +72,7 @@ export default function SubscriptionCard({ result }: { result: MatchResult }) {
           </div>
           {nextDate && (
             <span className={`text-sm font-bold ${eligible ? "text-toss-blue" : "text-toss-gray-500"}`}>
-              {dDay(nextDate)}
+              {isApplying ? `접수중 · 마감 ${dDay(nextDate)}` : dDay(nextDate)}
             </span>
           )}
         </div>
@@ -65,9 +84,11 @@ export default function SubscriptionCard({ result }: { result: MatchResult }) {
         {/* 핵심 정보 그리드 */}
         <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-toss-gray-100">
           <InfoCell
-            label="분양가"
+            label={sub.type === "민간임대" ? "공급금액" : "분양가"}
             value={
-              minPrice === maxPrice
+              minPrice === 0
+                ? "공고 확인"
+                : minPrice === maxPrice
                 ? formatPrice(minPrice)
                 : `${formatPrice(minPrice)}~`
             }
@@ -75,13 +96,15 @@ export default function SubscriptionCard({ result }: { result: MatchResult }) {
           <InfoCell
             label="면적"
             value={
-              minArea === maxArea
-                ? formatArea(minArea)
-                : `${minArea}~${maxArea}㎡`
+              minArea === 0
+                ? "-"
+                : Math.floor(minArea) === Math.floor(maxArea)
+                ? `${Math.floor(minArea)}㎡`
+                : `${Math.floor(minArea)}~${Math.floor(maxArea)}㎡`
             }
           />
           <InfoCell
-            label="청약일"
+            label={isApplying ? "접수 마감" : "접수 시작"}
             value={nextDate ? formatDate(nextDate).replace(/\s*\(.\)/, "") : "-"}
           />
         </div>

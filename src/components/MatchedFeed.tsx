@@ -9,7 +9,7 @@ import LoadingFeed from "./LoadingFeed";
 
 export default function MatchedFeed() {
   const { profile } = useProfile();
-  const { subscriptions, isLoading, isError } = useSubscriptions();
+  const { subscriptions, isLoading, isError, isSample } = useSubscriptions();
 
   const results = useMemo(() => {
     const matched = matchAll(subscriptions, profile);
@@ -31,10 +31,16 @@ export default function MatchedFeed() {
 
   return (
     <div>
+      {isSample && (
+        <div className="mx-5 mb-3 p-3 rounded-xl bg-orange-50 text-orange-700 text-sm">
+          실제 공고가 아닌 예시 데이터입니다. (개발 환경, API 키 없음)
+        </div>
+      )}
+
       {/* 요약 */}
       <div className="px-5 pb-3">
         <p className="text-sm text-toss-gray-500">
-          전체 {results.length}건 중{" "}
+          접수 예정·접수 중 {results.length}건 중{" "}
           <span className="font-bold text-toss-blue">{eligibleCount}건</span>{" "}
           지원 가능
         </p>

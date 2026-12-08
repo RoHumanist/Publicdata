@@ -1,41 +1,46 @@
 import { NextResponse } from "next/server";
-import { fetchAllSubscriptions } from "@/lib/api-client";
-import { transformAll } from "@/lib/transform";
+import { fetchAllNotices } from "@/lib/api-client";
+import { isOpen, todayKst, transformAll } from "@/lib/transform";
 import { MOCK_SUBSCRIPTIONS } from "@/lib/mock-data";
 
 /**
  * GET /api/subscriptions
  *
- * API 키 있으면 → 공공데이터포털 실데이터
- * API 키 없으면 → mock 데이터 폴백
+ * 응답: { source: "live" | "sample", fetchedAt, failed, items }
+ * - API 키가 있으면 청약홈 실제 데이터 (접수가 끝나지 않은 공고만)
+ * - API 키가 없으면 개발 환경에서만 예시 데이터. 운영에서는 503을 돌려준다.
+ *   (예시 데이터가 실제 공고처럼 보이는 일을 막는다)
  */
 export async function GET() {
   const hasKey = !!process.env.PUBLIC_DATA_API_KEY;
+  const fetchedAt = new Date().toISOString();
 
   if (!hasKey) {
-    return NextResponse.json(MOCK_SUBSCRIPTIONS);
+    if (process.env.NODE_ENV === "development") {
+      return NextResponse.json({
+        source: "sample",
+        fetchedAt,
+        failed: [],
+        items: MOCK_SUBSCRIPTIONS,
+      });
+    }
+    return NextResponse.json(
+      { error: "청약 데이터 연결이 설정되지 않았습니다" },
+      { status: 503 }
+    );
   }
 
   try {
-    const raw = await fetchAllSubscriptions();
-    const subscriptions = transformAll(raw);
+    const { notices, failed } = await fetchAllNotices();
+    const today = todayKst();
+    const items = transformAll(notices).filter((s) => isOpen(s, today));
 
-    // 기간 지난 건 제거 (마지막 일정이 오늘 이전이면)
-    const today = new Date().toISOString().slice(0, 10);
-    const active = subscriptions.filter((s) => {
-      const lastDate =
-        s.schedule.contractEndDate ??
-        s.schedule.resultDate ??
-        s.schedule.secondPriorityDate ??
-        s.schedule.firstPriorityDate ??
-        s.schedule.specialStartDate ??
-        "9999-12-31";
-      return lastDate >= today;
-    });
-
-    return NextResponse.json(active);
+    return NextResponse.json({ source: "live", fetchedAt, failed, items });
   } catch (e) {
-    console.error("API fetch failed, falling back to mock:", e);
-    return NextResponse.json(MOCK_SUBSCRIPTIONS);
+    console.error("청약홈 조회 실패:", e);
+    return NextResponse.json(
+      { error: "청약홈 데이터를 가져오지 못했습니다" },
+      { status: 502 }
+    );
   }
 }

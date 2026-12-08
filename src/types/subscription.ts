@@ -7,7 +7,9 @@ export type SubscriptionType =
   | "행복주택"
   | "국민임대"
   | "장기전세"
-  | "오피스텔";
+  | "오피스텔"
+  | "민간임대"
+  | "무순위";
 
 export type SpecialType =
   | "일반"
@@ -16,13 +18,16 @@ export type SpecialType =
   | "생애최초"
   | "다자녀"
   | "노부모부양"
-  | "국가유공자";
+  | "국가유공자"
+  | "신생아"
+  | "기관추천";
 
 /* ── 청약 정보 ── */
 export interface Subscription {
   id: string;
   name: string;
   type: SubscriptionType;
+  category?: string; // 청약홈 원래 구분명 (예: "APT 민영", "임의공급")
   region: string; // "서울 강남구"
   address: string;
   totalUnits: number;
@@ -30,18 +35,24 @@ export interface Subscription {
   schedule: Schedule;
   conditions: Conditions;
   specialTypes: SpecialType[];
-  sourceUrl?: string;
+  sourceUrl?: string; // 청약홈 공고 페이지
+  homepageUrl?: string; // 분양 홈페이지
   fetchedAt: string;
 }
 
 export interface UnitInfo {
-  area: number; // 전용면적 ㎡
-  price: number; // 분양가 만원
-  count: number;
+  area: number; // 전용면적 ㎡ (모르면 0)
+  price: number; // 공급금액 최고가 만원 (모르면 0)
+  count: number; // 공급 세대수 합계
+  typeName?: string; // 주택형 (예: "84A")
+  generalCount?: number; // 일반공급
+  specialCount?: number; // 특별공급
 }
 
 export interface Schedule {
   announcementDate?: string;
+  applyStartDate?: string; // 접수 시작 (전체)
+  applyEndDate?: string; // 접수 마감 (전체)
   specialStartDate?: string;
   firstPriorityDate?: string;
   secondPriorityDate?: string;

@@ -109,7 +109,8 @@ export function matchAll(
 
 /** 다가오는 일정 순 정렬 */
 export function sortByUpcoming(results: MatchResult[]): MatchResult[] {
-  const now = new Date().toISOString().slice(0, 10);
+  // 한국 시간 기준 오늘
+  const now = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
   return [...results].sort((a, b) => {
     // 적격 먼저
     if (a.eligible !== b.eligible) return a.eligible ? -1 : 1;
@@ -119,10 +120,14 @@ export function sortByUpcoming(results: MatchResult[]): MatchResult[] {
 
 function getNextDate(sub: Subscription, now: string): string {
   const dates = [
+    sub.schedule.applyStartDate,
     sub.schedule.specialStartDate,
     sub.schedule.firstPriorityDate,
     sub.schedule.secondPriorityDate,
+    sub.schedule.applyEndDate,
     sub.schedule.resultDate,
-  ].filter((d): d is string => !!d && d >= now);
+  ]
+    .filter((d): d is string => !!d && d >= now)
+    .sort();
   return dates[0] ?? "9999-12-31";
 }

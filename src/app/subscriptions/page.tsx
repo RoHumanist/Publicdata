@@ -14,15 +14,15 @@ const FILTER_CHIPS: { value: "all" | "eligible" | SubscriptionType; label: strin
   { value: "eligible", label: "지원가능" },
   { value: "민간분양", label: "민간분양" },
   { value: "공공분양", label: "공공분양" },
-  { value: "청년특별공급", label: "청년" },
-  { value: "신혼희망타운", label: "신혼" },
-  { value: "행복주택", label: "행복주택" },
-  { value: "오피스텔", label: "오피스텔" },
+  { value: "신혼희망타운", label: "신혼희망타운" },
+  { value: "무순위", label: "무순위·잔여" },
+  { value: "오피스텔", label: "오피스텔·도시형" },
+  { value: "민간임대", label: "민간임대" },
 ];
 
 export default function SubscriptionsPage() {
   const { profile } = useProfile();
-  const { subscriptions, isLoading, isError } = useSubscriptions();
+  const { subscriptions, isLoading, isError, isSample } = useSubscriptions();
   const [chip, setChip] = useState<string>("all");
 
   const allResults = useMemo(() => {
@@ -45,7 +45,9 @@ export default function SubscriptionsPage() {
         </button>
         <h1 className="text-2xl font-bold">청약 목록</h1>
         <p className="text-sm text-toss-gray-500 mt-1">
-          {isLoading ? "불러오는 중..." : `전체 ${allResults.length}건`}
+          {isLoading
+            ? "불러오는 중..."
+            : `접수 예정·접수 중 ${allResults.length}건${isSample ? " (예시 데이터)" : ""}`}
         </p>
       </header>
 
