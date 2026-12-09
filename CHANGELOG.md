@@ -1,5 +1,13 @@
 # 변경 기록
 
+## 2026-12-09 — 운영 배포, 예시 데이터가 나오던 원인 확인
+
+- Shawn이 GitHub 저장소 보관을 해제했다. 22292af를 main에 합쳐 push했고 Vercel이 자동으로 배포했다.
+- **원인**: Vercel 프로젝트가 두 개였다. `PUBLIC_DATA_API_KEY`는 2026-03-27에 `chungya-bot` 프로젝트에만 들어갔고, GitHub에 연결되어 push를 받는 `chungya-bot-dgqy` 프로젝트에는 환경 변수가 하나도 없었다. 그래서 운영 사이트(chungya-bot-dgqy.vercel.app)는 계속 예시 데이터를 내보냈다.
+- **조치**: Shawn의 승인을 받아 `chungya-bot-dgqy`에 `PUBLIC_DATA_API_KEY`를 넣었다(sensitive, Production과 Preview). 빈 커밋 51df54e로 다시 배포했다.
+- **검증**: 운영 `/api/subscriptions`가 `source: live`, 23건, 실패한 조회 0건, 세대수 합계 불일치 0건으로 응답했다(2026-12-09 09:00 UTC).
+- **남은 것**: `chungya-bot` 프로젝트(chungya-bot.vercel.app)는 옛 판이 남아 예시 8건을 보여 준다. 이 PC의 `.vercel/project.json`도 그 프로젝트를 가리킨다. 지울지는 Shawn이 정한다.
+
 ## 2026-12-08 — 실제 데이터 기준으로 데이터 계층을 다시 맞춤
 
 브랜치 `claude/webapp-261208`. Shawn의 말 "청약 알리미 디벨롭해봐. 그걸 웹앱으로 만든다고 생각해보자"에서 시작했다.
