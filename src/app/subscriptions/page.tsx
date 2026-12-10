@@ -49,31 +49,31 @@ export default function SubscriptionsPage() {
             ? "불러오는 중..."
             : `접수 예정·접수 중 ${allResults.length}건${isSample ? " (예시 데이터)" : ""}`}
         </p>
-      </header>
 
-      {/* 필터 칩 */}
-      <div className="sticky top-[88px] z-30 bg-white px-4 pb-3 overflow-x-auto">
-        <div className="flex gap-2 min-w-max">
-          {FILTER_CHIPS.map(({ value, label }) => (
-            <button
-              key={value}
-              onClick={() => setChip(value)}
-              className={`px-3.5 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                chip === value
-                  ? "bg-toss-black text-white"
-                  : "bg-toss-gray-100 text-toss-gray-700"
-              }`}
-            >
-              {label}
-              {value === "eligible" && (
-                <span className="ml-1">
-                  {allResults.filter((r) => r.eligible).length}
-                </span>
-              )}
-            </button>
-          ))}
+        {/* 필터 칩: 머리말과 같이 고정한다. 따로 고정하면 머리말 높이가 바뀔 때 칩이 머리말 밑으로 들어간다. */}
+        <div className="-mx-5 mt-3 px-4 overflow-x-auto">
+          <div className="flex gap-2 min-w-max">
+            {FILTER_CHIPS.map(({ value, label }) => (
+              <button
+                key={value}
+                onClick={() => setChip(value)}
+                className={`px-3.5 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                  chip === value
+                    ? "bg-toss-black text-white"
+                    : "bg-toss-gray-100 text-toss-gray-700"
+                }`}
+              >
+                {label}
+                {value === "eligible" && (
+                  <span className="ml-1">
+                    {allResults.filter((r) => r.eligible).length}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </header>
 
       {isLoading ? (
         <LoadingFeed />

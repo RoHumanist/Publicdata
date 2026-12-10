@@ -14,6 +14,7 @@ const STEPS = [
   { id: "account", title: "청약통장이 있으신가요?", sub: "", emoji: "" },
   { id: "income", title: "소득과 자산을 알려주세요", sub: "대략적이면 충분해요", emoji: "" },
   { id: "living", title: "어디에서 어떻게 사세요?", sub: "정부와 서울시 지원 제도를 고르는 데 써요", emoji: "" },
+  { id: "work", title: "지금 무슨 일을 하세요?", sub: "하는 일에 따라 받는 제도가 달라요", emoji: "" },
   { id: "interest", title: "관심 있는 청약 유형은?", sub: "선택 안 하면 전체 다 보여드려요", emoji: "" },
   { id: "region", title: "관심 지역이 있으세요?", sub: "선택 안 하면 전국 전체", emoji: "" },
 ] as const;
@@ -25,7 +26,8 @@ const ENCOURAGEMENTS = [
   "거의 다 왔어요!",
   "조금만 더요!",
   "절반을 넘었어요!",
-  "마지막 스텝이에요!",
+  "얼마 남지 않았어요!", // living
+  "세 개만 더 하면 돼요!", // work
   "거의 끝났어요! 💪",
   "마지막이에요!",
 ];
@@ -150,7 +152,7 @@ export default function Onboarding() {
       </div>
 
       {/* 스텝 내용 */}
-      <div className="flex-1 px-6 overflow-y-auto pb-32">
+      <div className="flex-1 px-6 overflow-y-auto pb-44">
         {s.id === "welcome" && <WelcomeStep />}
         {s.id === "age" && <AgeStep value={profile.age} onChange={(v) => update({ age: v })} />}
         {s.id === "marriage" && (
@@ -186,6 +188,7 @@ export default function Onboarding() {
           />
         )}
         {s.id === "living" && <LivingStep profile={profile} onChange={update} />}
+        {s.id === "work" && <WorkStep work={profile.work} onChange={(work) => update({ work })} />}
         {s.id === "interest" && (
           <InterestStep types={profile.types} onChange={(types) => update({ types })} />
         )}
@@ -196,6 +199,8 @@ export default function Onboarding() {
 
       {/* 하단 버튼 */}
       <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 z-50">
+        {/* 내용이 버튼 뒤로 이어질 때 아래에 더 있다는 것을 알리는 옅은 띠 */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-6 h-6 bg-linear-to-t from-white to-transparent" />
         <button
           onClick={next}
           className="w-full py-4 rounded-2xl bg-toss-blue text-white font-semibold text-base active:bg-blue-700 transition-colors"
@@ -388,16 +393,18 @@ function LivingStep({
       {profile.housing === "월세" && (
         <InputRow label="월세" value={profile.monthlyRent} suffix="만원" onChange={(v) => onChange({ monthlyRent: v })} />
       )}
-      <div>
-        <p className="text-[15px] text-toss-gray-700 mb-2">하는 일</p>
-        <div className="flex flex-wrap gap-2">
-          {WORKS.map((w) => (
-            <button key={w.value} type="button" onClick={() => onChange({ work: w.value })} className={pill(profile.work === w.value)}>
-              {w.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    </div>
+  );
+}
+
+// 하는 일은 따로 묻는다. 사는 곳 단계에 함께 두면 좁은 화면에서 하단 버튼 뒤에 숨어서,
+// 보지 못한 사람이 기본값(일하고 있어요)으로 저장된다.
+function WorkStep({ work, onChange }: { work: Work; onChange: (w: Work) => void }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {WORKS.map((w) => (
+        <ChoiceButton key={w.value} selected={work === w.value} onClick={() => onChange(w.value)} label={w.label} />
+      ))}
     </div>
   );
 }
