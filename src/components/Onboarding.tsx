@@ -3,16 +3,17 @@
 import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useProfile } from "@/lib/filter-context";
-import type { UserProfile, SubscriptionType } from "@/types/subscription";
+import type { Housing, UserProfile, SubscriptionType, Work } from "@/types/subscription";
 
 /* ── 스텝 정의 ── */
 const STEPS = [
-  { id: "welcome", title: "반가워요!", sub: "몇 가지만 알려주시면\n딱 맞는 청약을 찾아드릴게요", emoji: "👋" },
+  { id: "welcome", title: "반가워요!", sub: "몇 가지만 알려주시면\n딱 맞는 청약과 지원 제도를 찾아드릴게요", emoji: "👋" },
   { id: "age", title: "나이가 어떻게 되세요?", sub: "", emoji: "" },
   { id: "marriage", title: "결혼하셨나요?", sub: "", emoji: "" },
   { id: "housing", title: "주택 상태를 알려주세요", sub: "", emoji: "" },
   { id: "account", title: "청약통장이 있으신가요?", sub: "", emoji: "" },
   { id: "income", title: "소득과 자산을 알려주세요", sub: "대략적이면 충분해요", emoji: "" },
+  { id: "living", title: "어디에서 어떻게 사세요?", sub: "정부와 서울시 지원 제도를 고르는 데 써요", emoji: "" },
   { id: "interest", title: "관심 있는 청약 유형은?", sub: "선택 안 하면 전체 다 보여드려요", emoji: "" },
   { id: "region", title: "관심 지역이 있으세요?", sub: "선택 안 하면 전국 전체", emoji: "" },
 ] as const;
@@ -23,6 +24,7 @@ const ENCOURAGEMENTS = [
   "잘하고 계세요!",
   "거의 다 왔어요!",
   "조금만 더요!",
+  "절반을 넘었어요!",
   "마지막 스텝이에요!",
   "거의 끝났어요! 💪",
   "마지막이에요!",
@@ -183,6 +185,7 @@ export default function Onboarding() {
             onChange={update}
           />
         )}
+        {s.id === "living" && <LivingStep profile={profile} onChange={update} />}
         {s.id === "interest" && (
           <InterestStep types={profile.types} onChange={(types) => update({ types })} />
         )}
@@ -323,6 +326,78 @@ function IncomeStep({
       <p className="text-xs text-toss-gray-500 mt-2">
         공공분양·청년주택 등에서 소득·자산 기준을 확인해요
       </p>
+    </div>
+  );
+}
+
+const SEOUL_DISTRICTS = REGIONS[0].subs ?? [];
+const HOUSINGS: Housing[] = ["월세", "전세", "자가", "가족과 거주"];
+const WORKS: { value: Work; label: string }[] = [
+  { value: "근로", label: "일하고 있어요" },
+  { value: "미취업", label: "구직 중이에요" },
+  { value: "학생", label: "학생이에요" },
+];
+
+function LivingStep({
+  profile, onChange,
+}: {
+  profile: UserProfile;
+  onChange: (p: Partial<UserProfile>) => void;
+}) {
+  const pill = (selected: boolean) =>
+    `px-4 py-2.5 rounded-full text-sm font-semibold transition-colors border-2 ${
+      selected
+        ? "border-toss-blue bg-toss-blue-light text-toss-blue"
+        : "border-toss-gray-100 bg-white text-toss-gray-700"
+    }`;
+  return (
+    <div className="space-y-5">
+      <div className="flex gap-3">
+        <ChoiceButton selected={profile.livesInSeoul} onClick={() => onChange({ livesInSeoul: true })} label="서울" />
+        <ChoiceButton selected={!profile.livesInSeoul} onClick={() => onChange({ livesInSeoul: false, district: "" })} label="서울 밖" />
+      </div>
+      {profile.livesInSeoul && (
+        <div className="flex items-center justify-between">
+          <span className="text-[15px] text-toss-gray-700">사는 구</span>
+          <select
+            value={profile.district}
+            onChange={(e) => onChange({ district: e.target.value })}
+            className="px-3 py-2.5 border-2 border-toss-gray-200 rounded-xl text-sm font-semibold bg-white focus:outline-none focus:border-toss-blue"
+          >
+            <option value="">선택 안 함</option>
+            {SEOUL_DISTRICTS.map((d) => (
+              <option key={d} value={d}>{d}</option>
+            ))}
+          </select>
+        </div>
+      )}
+      <ToggleCard label="1인 가구" desc="혼자 살고 있어요" value={profile.isSolo} onChange={(v) => onChange({ isSolo: v })} />
+      <div>
+        <p className="text-[15px] text-toss-gray-700 mb-2">지금 사는 형태</p>
+        <div className="flex flex-wrap gap-2">
+          {HOUSINGS.map((h) => (
+            <button key={h} type="button" onClick={() => onChange({ housing: h })} className={pill(profile.housing === h)}>
+              {h}
+            </button>
+          ))}
+        </div>
+      </div>
+      {(profile.housing === "월세" || profile.housing === "전세") && (
+        <InputRow label="보증금" value={profile.rentDeposit} suffix="만원" onChange={(v) => onChange({ rentDeposit: v })} wide />
+      )}
+      {profile.housing === "월세" && (
+        <InputRow label="월세" value={profile.monthlyRent} suffix="만원" onChange={(v) => onChange({ monthlyRent: v })} />
+      )}
+      <div>
+        <p className="text-[15px] text-toss-gray-700 mb-2">하는 일</p>
+        <div className="flex flex-wrap gap-2">
+          {WORKS.map((w) => (
+            <button key={w.value} type="button" onClick={() => onChange({ work: w.value })} className={pill(profile.work === w.value)}>
+              {w.label}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

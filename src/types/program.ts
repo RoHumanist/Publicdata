@@ -1,0 +1,64 @@
+import type { Housing, Work } from "./subscription";
+
+/* ── 지원 제도 (정부, 서울시, 자치구) ── */
+
+export type ProgramLevel = "국가" | "서울시" | "자치구";
+
+export type ProgramNeed =
+  | "월세와 현금"
+  | "대출과 보증"
+  | "공공임대와 청약"
+  | "계약 안전"
+  | "생활과 안전"
+  | "세금";
+
+/** 상시: 연중 운영, 접수: 날짜가 정해진 접수, 마감: 올해 모집 종료, 기타: 확인 필요 */
+export type ProgramStatus = "상시" | "접수" | "마감" | "기타";
+
+
+/** 프로필로 판정하는 조건. 금액 단위는 만원. */
+export interface ProgramRule {
+  ageMin?: number;
+  ageMax?: number;
+  /** 나이 조건을 보지 않는 신분 (예: 대학생, 취업준비생) */
+  ageWaivedFor?: Work[];
+  single?: boolean; // 혼인 중이 아닐 것
+  homeless?: boolean; // 무주택
+  neverOwned?: boolean; // 주택을 소유한 적이 없을 것
+  seoul?: boolean; // 서울 거주
+  district?: string; // 특정 자치구 거주
+  solo?: boolean; // 1인 가구
+  housing?: Housing[]; // 지금 사는 형태
+  depositMax?: number; // 지금 사는 집 보증금 상한
+  rentMax?: number; // 지금 사는 집 월세 상한
+  annualIncomeMax?: number; // 연소득 상한
+  monthlyIncomeMax?: number; // 월소득 상한
+  median?: number; // 기준 중위소득 대비 % 이하 (1인 가구만 판정)
+  medianMin?: number; // 기준 중위소득 대비 % 초과
+  assetMax?: number; // 총자산 상한
+  work?: Work[]; // 해당하는 신분
+  workMaybe?: Work[]; // 조건에 따라 해당할 수 있는 신분
+  account?: boolean; // 청약통장 필요
+  accountMonths?: number;
+  accountPayments?: number;
+}
+
+export interface Program {
+  id: string;
+  name: string;
+  level: ProgramLevel;
+  need: ProgramNeed;
+  agency: string;
+  benefit: string;
+  target: string;
+  how: string;
+  status: ProgramStatus;
+  statusText: string;
+  links: { label: string; url: string }[];
+  checkedAt: string; // 공식 페이지를 확인한 날
+  rule: ProgramRule;
+  notes: string[]; // 신청 전에 확인할 것
+  manual?: string; // 프로필로 판정할 수 없는 핵심 조건
+  opens?: string; // 접수 시작 (YYYY-MM-DD)
+  deadline?: string; // 접수 마감 (YYYY-MM-DD)
+}

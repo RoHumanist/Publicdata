@@ -14,7 +14,7 @@ export default function SettingsPage() {
         </button>
         <h1 className="text-2xl font-bold">내 조건</h1>
         <p className="text-sm text-toss-gray-500 mt-1">
-          조건을 바꾸면 맞는 청약이 달라져요
+          조건을 바꾸면 맞는 청약과 지원 제도가 달라져요. 입력한 내용은 이 기기에만 저장돼요.
         </p>
       </header>
       <ProfileForm />

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useProfile } from "@/lib/filter-context";
-import type { SubscriptionType, UserProfile } from "@/types/subscription";
+import type { Housing, SubscriptionType, UserProfile, Work } from "@/types/subscription";
 
 /* ── 지역 데이터: 시·도 → 시·군·구 ── */
 const REGIONS: { code: string; name: string; group: string; subs?: string[] }[] = [
@@ -38,6 +38,14 @@ const REGIONS: { code: string; name: string; group: string; subs?: string[] }[] 
 ];
 
 const REGION_GROUPS = ["수도권", "영남", "호남", "충청", "기타"];
+
+const SEOUL_DISTRICTS = REGIONS[0].subs ?? [];
+const HOUSINGS: Housing[] = ["월세", "전세", "자가", "가족과 거주"];
+const WORKS: { value: Work; label: string }[] = [
+  { value: "근로", label: "일하고 있어요" },
+  { value: "미취업", label: "구직 중이에요" },
+  { value: "학생", label: "학생이에요" },
+];
 
 const SUB_TYPES: { value: SubscriptionType; label: string; desc: string }[] = [
   { value: "민간분양", label: "민간분양", desc: "소득 무관, 통장잔액 기준" },
@@ -137,6 +145,54 @@ export default function ProfileForm({ isOnboarding }: Props) {
 
       <Divider />
 
+      {/* 사는 곳과 일 */}
+      <Section title="사는 곳과 일" hint="정부, 서울시, 자치구 지원 제도를 고르는 데 써요">
+        <Toggle label="서울에 살아요" value={profile.livesInSeoul} onChange={(v) => update({ livesInSeoul: v })} />
+        {profile.livesInSeoul && (
+          <Row label="사는 구">
+            <select
+              value={profile.district}
+              onChange={(e) => update({ district: e.target.value })}
+              className="px-3 py-2 border border-toss-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:border-toss-blue"
+            >
+              <option value="">선택 안 함</option>
+              {SEOUL_DISTRICTS.map((d) => (
+                <option key={d} value={d}>{d}</option>
+              ))}
+            </select>
+          </Row>
+        )}
+        <Toggle label="1인 가구" value={profile.isSolo} onChange={(v) => update({ isSolo: v })} />
+        <div>
+          <p className="text-sm text-toss-gray-700 mb-2">지금 사는 형태</p>
+          <div className="flex flex-wrap gap-2">
+            {HOUSINGS.map((h) => (
+              <Chip key={h} selected={profile.housing === h} onClick={() => update({ housing: h })} label={h} />
+            ))}
+          </div>
+        </div>
+        {(profile.housing === "월세" || profile.housing === "전세") && (
+          <Row label="보증금">
+            <NumberInput value={profile.rentDeposit} onChange={(v) => update({ rentDeposit: v })} suffix="만원" width="w-28" />
+          </Row>
+        )}
+        {profile.housing === "월세" && (
+          <Row label="월세">
+            <NumberInput value={profile.monthlyRent} onChange={(v) => update({ monthlyRent: v })} suffix="만원" width="w-24" />
+          </Row>
+        )}
+        <div>
+          <p className="text-sm text-toss-gray-700 mb-2">하는 일</p>
+          <div className="flex flex-wrap gap-2">
+            {WORKS.map((w) => (
+              <Chip key={w.value} selected={profile.work === w.value} onClick={() => update({ work: w.value })} label={w.label} />
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Divider />
+
       {/* 청약통장 */}
       <Section title="청약통장">
         <Toggle label="청약통장 보유" value={profile.hasAccount} onChange={(v) => update({ hasAccount: v })} />
@@ -159,7 +215,7 @@ export default function ProfileForm({ isOnboarding }: Props) {
 
       {/* 소득/자산 */}
       <Section title="소득 · 자산">
-        <Row label="월소득">
+        <Row label="월소득 (세전)">
           <NumberInput value={profile.monthlyIncome} onChange={(v) => update({ monthlyIncome: v })} suffix="만원" width="w-28" />
         </Row>
         <Row label="총자산">
@@ -329,6 +385,21 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
       {hint && <p className="text-xs text-toss-gray-500 mb-3">{hint}</p>}
       <div className="mt-3 space-y-3">{children}</div>
     </section>
+  );
+}
+
+function Chip({ selected, onClick, label }: { selected: boolean; onClick: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
+        selected ? "bg-toss-blue text-white font-semibold" : "bg-toss-gray-100 text-toss-gray-700"
+      }`}
+    >
+      {label}
+    </button>
   );
 }
 

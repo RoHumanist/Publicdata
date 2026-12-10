@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const tabs = [
   { href: "/", label: "홈", icon: HomeIcon },
   { href: "/subscriptions", label: "청약", icon: ListIcon },
+  { href: "/programs", label: "지원 제도", icon: GiftIcon },
   { href: "/settings", label: "내 조건", icon: UserIcon },
 ] as const;
 
@@ -21,7 +22,7 @@ export default function BottomNav() {
             <Link
               key={href}
               href={href}
-              className={`flex flex-col items-center gap-0.5 px-4 py-1 text-xs ${
+              className={`flex flex-col items-center gap-0.5 px-3 py-1 text-xs ${
                 active ? "text-toss-blue font-semibold" : "text-toss-gray-500"
               }`}
             >
@@ -54,6 +55,21 @@ function ListIcon({ active }: { active: boolean }) {
     <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
       <rect x="3" y="4" width="18" height="5" rx="1.5" stroke={active ? "#3182F6" : "#8B95A1"} strokeWidth="2" fill={active ? "#E8F3FF" : "none"} />
       <rect x="3" y="12" width="18" height="5" rx="1.5" stroke={active ? "#3182F6" : "#8B95A1"} strokeWidth="2" fill={active ? "#E8F3FF" : "none"} />
+    </svg>
+  );
+}
+
+function GiftIcon({ active }: { active: boolean }) {
+  const c = active ? "#3182F6" : "#8B95A1";
+  return (
+    <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
+      <path
+        d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"
+        stroke={c}
+        strokeWidth="2"
+        strokeLinejoin="round"
+        fill={active ? "#E8F3FF" : "none"}
+      />
     </svg>
   );
 }

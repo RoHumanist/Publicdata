@@ -78,6 +78,9 @@ export interface Conditions {
 }
 
 /* ── 유저 프로필 (내 조건) ── */
+export type Housing = "월세" | "전세" | "자가" | "가족과 거주";
+export type Work = "근로" | "미취업" | "학생";
+
 export interface UserProfile {
   // 기본
   age: number;
@@ -100,6 +103,15 @@ export interface UserProfile {
   monthlyIncome: number; // 만원
   totalAssets: number; // 만원
 
+  // 사는 곳과 일 (지원 제도 판정에 쓴다)
+  livesInSeoul: boolean;
+  district: string; // 서울 자치구. 모르면 ""
+  isSolo: boolean; // 1인 가구
+  housing: Housing;
+  rentDeposit: number; // 지금 사는 집 보증금 (만원)
+  monthlyRent: number; // 지금 사는 집 월세 (만원)
+  work: Work;
+
   // 관심
   regions: string[];
   types: SubscriptionType[];
@@ -119,6 +131,13 @@ export const DEFAULT_PROFILE: UserProfile = {
   deposit: 600,
   monthlyIncome: 350,
   totalAssets: 20000,
+  livesInSeoul: true,
+  district: "",
+  isSolo: true,
+  housing: "월세",
+  rentDeposit: 1000,
+  monthlyRent: 50,
+  work: "근로",
   regions: [],
   types: [],
 };
