@@ -1,5 +1,39 @@
 # 변경 기록
 
+## 2026-12-11 — 프로젝트 이름을 chungya-bot에서 Publicdata로 변경 (브랜치 `claude/curation-261210`)
+
+Shawn 지시(2026-12-11 원문): "Chungya-bot 이거 이름을 Publicdata 이거로 바꿔". 청약만 다루던 범위가 지원 제도까지 넓어진 뒤의 이름이다(이 해석은 Claude의 것이고 Shawn이 이유를 말하지는 않았다).
+
+### 바꾼 것
+
+| 무엇 | 이전 | 지금 |
+|---|---|---|
+| GitHub 저장소 | `RoHumanist/chungya-bot` | `RoHumanist/Publicdata`. 옛 주소는 GitHub가 새 주소로 넘겨 준다 |
+| GitHub에 연결된 Vercel 프로젝트 | `chungya-bot-dgqy` | `publicdata` (Vercel 프로젝트 이름은 소문자만 된다) |
+| `package.json`, `package-lock.json`의 name | `chungya-bot` | `publicdata` |
+| 이 PC clone의 origin | 옛 주소 | `https://github.com/RoHumanist/Publicdata.git` |
+
+### 바꾸지 않은 것과 이유
+
+- 운영 주소 https://chungya-bot-dgqy.vercel.app/ : 프로젝트 도메인으로 그대로 붙어 있다. 주소를 바꾸면 이미 쓰는 링크가 끊어지므로 Shawn이 정한다.
+- 화면에 보이는 서비스 이름 "청약알리미"(`src/app/layout.tsx`, `src/app/page.tsx`): 제품 이름은 Shawn이 정한다. 지시는 프로젝트 이름으로 읽었다.
+- 이 PC의 폴더 이름 `C:\dev\Vibe Coding\chungya-bot`: 폴더 안에 다른 세션의 작업 트리(`.claude/worktrees/peaceful-pascal`, 마지막 커밋 2026-03-27)가 있어서, 폴더 이름을 바꾸면 그 작업 트리의 연결이 끊어진다.
+- `granite.config.ts`의 appName `chungya-alimi`: 앱인토스 콘솔에 등록한 이름이다.
+- 옛 Vercel 프로젝트 `chungya-bot`(chungya-bot.vercel.app, push를 받지 않는 옛 판): 지울지는 Shawn의 답을 기다리는 중이라 그대로 두었다.
+- claude-kit 단위표와 현황판의 단위 ID `chungya-bot`: ID는 그대로 두고 저장소 이름과 링크만 고쳤다. 이 저장소 `CLAUDE.md`의 안내 줄이 main에 있어서, ID까지 바꾸려면 main을 고쳐야 하고 그러면 운영 배포가 한 번 일어난다.
+- 이 문서와 `CONTEXT.md`의 지난 날짜 기록에 나오는 옛 이름: 그때의 사실이라 그대로 두었다.
+
+### 검증
+
+- GitHub: `git ls-remote https://github.com/RoHumanist/Publicdata.git`가 브랜치 세 개(main, claude/webapp-261208, claude/curation-261210)를 돌려준다. 옛 웹 주소는 301로 새 주소에 넘어간다.
+- Vercel: 프로젝트 이름이 `publicdata`로 바뀐 뒤에도 프로젝트 도메인 목록에 `chungya-bot-dgqy.vercel.app`이 남아 있다. 운영 주소의 첫 화면은 200이고 `/api/subscriptions`는 `source: live`, 18건이다(2026-12-11 낮).
+- 이름을 바꾼 방법: GitHub는 Shawn이 로그인해 둔 Aside 브라우저의 저장소 설정 화면에서 "Rename"으로, Vercel은 Vercel 커넥터로 바꿨다.
+- 이 커밋을 push한 뒤의 미리보기 배포(이름을 바꾼 뒤에도 GitHub 연결이 이어지는지)는 push 뒤에 확인하고, 결과는 personal-projects `1_프로젝트/공공_혜택/logs/개발로그.md`의 2026-12-11 항목에 적는다.
+
+### 같은 날 Shawn 확인
+
+- 대상 "청년"은 청년기본법 기준(19세 이상 34세 이하)이다("청년 기본법 맞아 ㅇㅇ"). 제도마다 나이 기준이 다르면 그 제도의 기준을 따른다.
+
 ## 2026-12-10 — 좁은 화면 점검과 수정, 공공 API 실측 (브랜치 `claude/curation-261210`, 운영 반영 전)
 
 큐레이션을 붙인 뒤 확인하지 못했던 폭 360~412px 화면과 온보딩의 "어디에서 어떻게 사세요?" 단계를 측정했고, 찾은 결함 가운데 다섯 가지를 고쳤다. 같은 날 공공데이터포털 API 다섯 개의 활용 신청이 승인되어 응답을 실측했다. API 연동은 설계안까지만 만들었고 코드에는 넣지 않았다(구현은 Shawn 승인 뒤).

@@ -1,7 +1,7 @@
 # 청약알리미 — AI Context Document
 
 > **이 문서를 먼저 읽고, 코드베이스를 파악한 뒤 작업하세요.**
-> 프로젝트 경로: `C:\Users\skyat\OneDrive\바탕 화면\파일 모음\Vibe Coding\chungya-bot`
+> 프로젝트 경로: `C:\dev\Vibe Coding\chungya-bot` (폴더 이름은 옛 이름 그대로다. 저장소 이름은 2026-12-11부터 Publicdata다)
 
 ---
 
@@ -17,6 +17,14 @@
 ---
 
 ## ② 현재 상태 (AS-IS)
+
+### 2026-12-11 갱신: 프로젝트 이름을 Publicdata로 바꿨다
+
+- Shawn 지시(2026-12-11): "Chungya-bot 이거 이름을 Publicdata 이거로 바꿔".
+- GitHub 저장소는 `RoHumanist/Publicdata`다(옛 주소 `RoHumanist/chungya-bot`은 GitHub가 새 주소로 넘겨 준다). GitHub에 연결된 Vercel 프로젝트는 `publicdata`다(옛 이름 `chungya-bot-dgqy`). `package.json`의 name도 `publicdata`다.
+- 바꾸지 않은 것: 운영 주소(https://chungya-bot-dgqy.vercel.app/), 화면에 보이는 서비스 이름 "청약알리미", 로컬 폴더 이름, `granite.config.ts`의 appName, 옛 Vercel 프로젝트 `chungya-bot`, claude-kit의 단위 ID `chungya-bot`. 이유는 `CHANGELOG.md`의 2026-12-11 항목에 있다.
+- 아래 날짜별 기록에 나오는 `chungya-bot-dgqy`는 지금의 `publicdata` 프로젝트다.
+- 대상 "청년"은 청년기본법 기준(19세 이상 34세 이하)이다. Shawn이 2026-12-11에 확인했다("청년 기본법 맞아 ㅇㅇ"). 제도마다 나이 기준이 다르면 그 제도의 기준을 따른다.
 
 ### 2026-12-09 갱신
 
@@ -58,7 +66,7 @@
 
 ### 배포
 - **Vercel**: https://chungya-bot-dgqy.vercel.app/ (GitHub push 시 자동 배포)
-- **GitHub**: https://github.com/RoHumanist/chungya-bot
+- **GitHub**: https://github.com/RoHumanist/Publicdata (2026-12-11에 chungya-bot에서 이름을 바꿨다)
 
 ### 디버깅 완료
 - UX 감사: 온보딩 깜빡임, 뒤로가기, 저장버튼 겹침 등 6개 크리티컬 수정
