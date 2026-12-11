@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 
 const tabs = [
   { href: "/", label: "홈", icon: HomeIcon },
-  { href: "/subscriptions", label: "청약", icon: ListIcon },
-  { href: "/programs", label: "지원 제도", icon: GiftIcon },
+  { href: "/programs", label: "혜택", icon: GiftIcon },
   { href: "/settings", label: "내 조건", icon: UserIcon },
 ] as const;
 
@@ -46,15 +45,6 @@ function HomeIcon({ active }: { active: boolean }) {
         strokeLinejoin="round"
         fill={active ? "#E8F3FF" : "none"}
       />
-    </svg>
-  );
-}
-
-function ListIcon({ active }: { active: boolean }) {
-  return (
-    <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
-      <rect x="3" y="4" width="18" height="5" rx="1.5" stroke={active ? "#3182F6" : "#8B95A1"} strokeWidth="2" fill={active ? "#E8F3FF" : "none"} />
-      <rect x="3" y="12" width="18" height="5" rx="1.5" stroke={active ? "#3182F6" : "#8B95A1"} strokeWidth="2" fill={active ? "#E8F3FF" : "none"} />
     </svg>
   );
 }

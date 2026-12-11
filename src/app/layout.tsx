@@ -5,7 +5,7 @@ import DevTools from "@/components/DevTools";
 
 export const metadata: Metadata = {
   title: "청약알리미",
-  description: "내 조건에 맞는 청약, 알아서 알려드립니다",
+  description: "관심사와 조건에 맞는 청년 혜택을 골라 드려요",
 };
 
 export const viewport: Viewport = {

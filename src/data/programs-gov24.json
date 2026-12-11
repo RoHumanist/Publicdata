@@ -1,0 +1,814 @@
+[
+ {
+  "id": "g-SD0000004508",
+  "name": "국가장학금 I유형",
+  "level": "국가",
+  "need": "장학금과 학자금",
+  "interests": [
+   "campus"
+  ],
+  "agency": "교육부",
+  "benefit": "등록금 범위 안에서 학자금 지원구간별로 지원. 1~3구간 연 600만원, 4~6구간 연 440만원, 7~8구간 연 360만원, 9구간 연 100만원. 기초생활수급자와 차상위계층은 등록금 전액",
+  "target": "○ 대한민국 국적을 소지한 국내대학의 학자금지원 9구간 이하 대학생 중 직전학기 성적 및 이수학점(100점 만점에 80점 이상, 12학점 이수) 기준을 충족하는 경우에 지원\n- 세부지원 기준은 한국장학재단 홈페이지(www.kosaf.go.kr) 참고",
+  "how": "온라인 신청. 접수 한국장학재단. 문의 한국장학재단 상담센터 1599-2000",
+  "status": "기타",
+  "statusText": "신청기한: (2026년 2학기) (1차) 2026년 5월 22일~6월 22일 (2차) 2026년 8월 12일~ 9월 9일",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=83660&bnefType=all&svcId=SD0000004508"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "work": [
+    "학생"
+   ]
+  },
+  "notes": [
+   "신입생과 편입생은 첫 학기에 성적과 이수학점 기준을 보지 않습니다."
+  ],
+  "source": "정부24",
+  "sourceUpdated": "2026-07-28",
+  "manual": "학자금 지원구간 9구간 이하이고 직전 학기에 12학점 이상을 80점 이상으로 이수해야 합니다. 구간은 한국장학재단이 산정합니다."
+ },
+ {
+  "id": "g-GES000000120",
+  "name": "국가근로장학금",
+  "level": "국가",
+  "need": "장학금과 학자금",
+  "interests": [
+   "campus"
+  ],
+  "agency": "교육부",
+  "benefit": "교내 근로 시간당 10,320원, 교외 근로 시간당 12,790원('26년도 기준). 월 80시간, 학기당 640시간 범위 안에서 인정",
+  "target": "ㅇ 대한민국 국적을 소지한 사업 참여대학의 재학생 중 성적 및 소득기준을 모두 충족한 학생\n- (성적기준) C0 수준(70점/100점) 이상\n- (소득기준) 학자금 지원 9구간 이하",
+  "how": "온라인 신청. 접수 한국장학재단. 문의 한국장학재단 상담센터 1599-2290",
+  "status": "기타",
+  "statusText": "신청기한: 사업별 공고 확인",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=726472&bnefType=all&svcId=GES000000120"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "work": [
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-07-29",
+  "manual": "사업 참여 대학의 재학생 가운데 성적(70점 이상)과 학자금 지원 9구간 이하를 충족한 학생을 대학이 선발합니다."
+ },
+ {
+  "id": "g-GES000000110",
+  "name": "취업 후 상환 학자금대출",
+  "level": "국가",
+  "need": "장학금과 학자금",
+  "interests": [
+   "campus"
+  ],
+  "agency": "교육부",
+  "benefit": "등록금 대출은 등록금 전액, 생활비 대출은 연 400만원(학기당 200만원). 금리 1.7%(2026년 2학기, 변동금리). 소득이 생긴 뒤에 소득 수준에 따라 상환",
+  "target": "○ 교육부 또는 한국장학재단과 협약을 체결한 국내 고등교육기관 학부생, 전문기술석사 및 대학원생",
+  "how": "온라인 신청. 접수 한국장학재단. 문의 한국장학재단 상담센터 1599-2000",
+  "status": "접수",
+  "statusText": "신청기한: 2026-2학기 신청기간 : 2026.7.1.~2026.11.17.",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999061&bnefType=all&svcId=GES000000110"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "work": [
+    "학생"
+   ],
+   "ageMax": 40
+  },
+  "notes": [
+   "학부생은 만 35세 이하, 대학원생은 만 40세 이하가 대상입니다.",
+   "생활비 대출은 학부생 8구간 이하 등 소득 기준이 있습니다."
+  ],
+  "source": "정부24",
+  "sourceUpdated": "2026-07-30",
+  "opens": "2026-07-01",
+  "deadline": "2026-11-17"
+ },
+ {
+  "id": "g-154300005045",
+  "name": "천원의 아침밥",
+  "level": "국가",
+  "need": "대학 생활",
+  "interests": [
+   "campus",
+   "life"
+  ],
+  "agency": "농림축산식품부",
+  "benefit": "참여 대학에서 아침 식사를 1,000원에 제공. 참여 대학은 전국 220개",
+  "target": "○ 전국 대학교에 재학 중인 학생(사이버·원격 대학 제외)",
+  "how": "방문 신청. 문의 정부민원안내콜센터 110",
+  "status": "기타",
+  "statusText": "신청기한: 접수기관 별 상이",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156146&bnefType=all&svcId=154300005045"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "work": [
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-13",
+  "manual": "다니는 대학이 참여 대학이어야 합니다(사이버, 원격 대학 제외)."
+ },
+ {
+  "id": "g-B55252900213",
+  "name": "대학생 연합생활관 (기숙사)",
+  "level": "국가",
+  "need": "대학 생활",
+  "interests": [
+   "campus",
+   "house"
+  ],
+  "agency": "한국장학재단",
+  "benefit": "경기도 고양시 원흥역 근처 기숙사. 월 150,000원(학기별 900,000원), 보증금 150,000원",
+  "target": "○ 대학생 연합생활관(은행권, 고양) : 아래의 대한민국 대학(원)에 입학 예정 또는 재적 중인 대학생(외국인 포함)\n- (대상대학) 대한민국 소재 국내 대학(원)\n·「고등교육법」 제2조 제1호 ~ 제4호 및 제7호에 해당하는 대학, 산업대학, 교육대학, 전문대학, 각종학교,\n동법 제29조에 해당하는 대학원(단, 원격대학 및 사이버대학의 대학원은 제외)\n·「근로자직업능력 개발법」 제2조제5호에 따른 기능대학\n·「평생교육법」제31조제4항에 따른 전공대학\n※ 단, 원격대학(원) 및 사이버대학(원)은 제외",
+  "how": "온라인 신청. 문의 한국장학재단 상담센터 1599-2290",
+  "status": "기타",
+  "statusText": "신청기한: (고양) 연 2회 학기별 모집(1학기: 1월, 2학기: 7월)",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2101408&bnefType=all&svcId=B55252900213"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "work": [
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-02",
+  "manual": "학기마다 모집합니다(1학기 1월, 2학기 7월). 원격대학과 사이버대학은 제외됩니다."
+ },
+ {
+  "id": "g-O00086200001",
+  "name": "서초다산장학재단 장학금",
+  "level": "자치구",
+  "need": "장학금과 학자금",
+  "interests": [
+   "campus"
+  ],
+  "agency": "서울특별시 서초구",
+  "benefit": "저소득, 다자녀 가구 대학생 300만원, 고등학생 100만원",
+  "target": "관내 주민등록을 두고 1년이상 거주하고 있는 가구의 고등학생, 대학생",
+  "how": "방문 신청. 문의 서초구청(교육지원과) 02-2155-8819",
+  "status": "기타",
+  "statusText": "신청기한: 장학생 선발 공고 시",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000382&bnefType=all&svcId=O00086200001"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "district": "서초구",
+   "work": [
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-09",
+  "manual": "서초구에 주민등록을 두고 1년 이상 거주한 저소득, 다자녀 가구의 학생이 대상이고 선발 공고가 날 때 신청합니다."
+ },
+ {
+  "id": "g-O00087000001",
+  "name": "송파구인재육성장학재단 장학금",
+  "level": "자치구",
+  "need": "장학금과 학자금",
+  "interests": [
+   "campus"
+  ],
+  "agency": "서울특별시 송파구",
+  "benefit": "기준 중위소득 100% 내외 가정의 대학생 200만원, 고등학생 100만원",
+  "target": "○ 공고일 기준 송파구 연속 3년 이상 거주 중인 초, 중, 고, 대학생",
+  "how": "방문 신청. 문의 송파구 교육협력과 02-2147-2373",
+  "status": "기타",
+  "statusText": "신청기한: 상반기(4월~6월), 하반기(9월~11월) 예정",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000407&bnefType=all&svcId=O00087000001"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "district": "송파구",
+   "work": [
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-05",
+  "manual": "공고일 기준 송파구에 연속 3년 이상 거주해야 하고, 대학생은 기준 중위소득 100% 내외 가정이 대상입니다."
+ },
+ {
+  "id": "g-149200005007",
+  "name": "국민취업지원제도",
+  "level": "국가",
+  "need": "취업 지원",
+  "interests": [
+   "job"
+  ],
+  "agency": "고용노동부",
+  "benefit": "상담, 직업훈련, 일경험 연계 같은 취업지원 서비스 제공. I유형은 구직촉진수당 월 60~100만원을 6개월 지원",
+  "target": "∙ I유형\n-(요건심사형) 15세~69세 구직자 중 중위소득 60% 이하, 재산 4억 이하(15~34세 청년은 재산 5억원 이하)이면서, 최근 2년 이내 100일 또는 800시간 이상의 취업경험이 있는 분\n-(선발형) 15세~69세 구직자 중 요건심사형 중 취업경험 요건을 충족하지 못한 분( 15~34세 청년은 중위소득 120% 이하, 재산 5억원 이하, 취업경험은 선발시 고려)\n∙ II유형: 15세~69세 구직자 중 I유형에 해당하지 않는 가구단위 중위소득 100% 이하(청년은 소득 무관)",
+  "how": "온라인 신청, 방문 신청. 접수 전국 고용센터. 문의 고용노동부 고객상담센터 1350",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&bnefType=all&svcId=149200005007"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 15,
+   "ageMax": 69,
+   "work": [
+    "미취업"
+   ],
+   "workMaybe": [
+    "근로",
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-10-29",
+  "manual": "유형마다 소득, 재산, 취업경험 기준이 다릅니다(I유형 요건심사형은 중위소득 60% 이하, 청년은 II유형에서 소득을 보지 않음)."
+ },
+ {
+  "id": "g-149200005006",
+  "name": "청년 일경험 지원",
+  "level": "국가",
+  "need": "취업 지원",
+  "interests": [
+   "job"
+  ],
+  "agency": "고용노동부",
+  "benefit": "기업에서 과업을 해 보는 인턴형(1~5개월 내외), 기업이 낸 프로젝트를 하는 프로젝트형(2개월 내외) 등 일경험 프로그램",
+  "target": "15세 이상 34세 이하 미취업 청년",
+  "how": "온라인 신청. 문의 고용노동고용정책국 청년고용정책관 청년취업지원과 044-202-7492",
+  "status": "기타",
+  "statusText": "신청기한: 사업공고에 따름",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797590&bnefType=all&svcId=149200005006"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 15,
+   "ageMax": 34,
+   "work": [
+    "미취업"
+   ],
+   "workMaybe": [
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-05",
+  "manual": "사업 공고에 따라 모집합니다."
+ },
+ {
+  "id": "g-149200005033",
+  "name": "청년도전지원사업",
+  "level": "국가",
+  "need": "취업 지원",
+  "interests": [
+   "job"
+  ],
+  "agency": "고용노동부",
+  "benefit": "밀착상담, 자신감 회복, 진로탐색, 취업역량 강화 프로그램과 참여수당, 인센티브 제공. 이수하면 국민취업지원제도, 일경험, 직업훈련으로 연계",
+  "target": "(지원대상) 구직단념청년* , 자립준비청년, 청소년복지시설 입·퇴소 청년, 북한이탈청년, 가습기살균제피해청년, 지역특화청년\n* 사업 신청일 이전 6개월간 취업 및 교육·직업훈련 참여 이력이 없고, 구직단념청년 문답표 확인 결과 21점(30점 만점) 이상인 청년(만 18세 이상~34세 이하)",
+  "how": "온라인 신청, 방문 신청. 문의 고용노동부 청년취업지원과 044-202-7494",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149937&bnefType=all&svcId=149200005033"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 18,
+   "ageMax": 34,
+   "work": [
+    "미취업"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-13",
+  "manual": "신청 전 6개월간 취업, 교육, 직업훈련 참여 이력이 없고 구직단념청년 문답표 21점 이상이어야 합니다."
+ },
+ {
+  "id": "g-149200005023",
+  "name": "청년 국가기술자격시험 응시료 지원",
+  "level": "국가",
+  "need": "취업 지원",
+  "interests": [
+   "job"
+  ],
+  "agency": "고용노동부",
+  "benefit": "한국산업인력공단이 시행하는 국가기술자격 시험 응시료의 50%를 먼저 감면('26년 기준 491 종목). 1인당 총 3회, 지원금 소진 시까지",
+  "target": "만 34세이하 청년\n한국산업인력공단이 시행하는 국가기술자격 시험('26년 기준 491 종목)의 응시료의 50%를 선 지원",
+  "how": "온라인 신청. 문의 044-202-7290",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&bnefType=all&svcId=149200005023"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMax": 34
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-10-29"
+ },
+ {
+  "id": "g-149200000026",
+  "name": "국민내일배움카드",
+  "level": "국가",
+  "need": "취업 지원",
+  "interests": [
+   "job"
+  ],
+  "agency": "고용노동부",
+  "benefit": "5년간 300~500만원 한도 안에서 고용노동부가 인정한 훈련과정의 훈련비 일부 또는 전액 지원",
+  "target": "○ 국민 누구나\n○ 지원 제외 대상\n① 공무원, 사립학교 교직원\n② 졸업까지 수업연한이 2년이 초과하여 남은 대학생 및 졸업예정자가 아닌 고등학생\n③ 연 매출 4억원 이상의 자영업자\n④ 월 임금 300만원 이상인 대규모기업 근로자(만 45세 미만)\n⑤ 월 소득 500만원 이상인 특수형태근로종사자 등\n⑥ 만 75세 이상자 등",
+  "how": "온라인 신청, 방문 신청. 접수 고용노동부 각 지역 관할 고용센터 및 고객상담센터. 문의 고용노동부 고객상담센터 1350",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=754680&bnefType=all&svcId=149200000026"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {},
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-04",
+  "manual": "훈련 상담에서 필요성이 인정되어야 합니다. 졸업까지 2년 넘게 남은 대학생, 공무원 등은 제외됩니다."
+ },
+ {
+  "id": "g-611000000144",
+  "name": "취업날개 서비스 (면접 정장 대여)",
+  "level": "서울시",
+  "need": "취업 지원",
+  "interests": [
+   "job"
+  ],
+  "agency": "서울특별시",
+  "benefit": "면접 정장 무료 대여. 1회에 3박 4일, 1인당 연 10회까지",
+  "target": "서울시 거주 청년(고교졸업예정자 ~ 39세 이하)\n※ 주민등록지가 서울인 청년 및 추가증빙을 통하여 서울에 거소를 두고 있음이 확인된 청년",
+  "how": "온라인 신청. 문의 일자리정책과 02-2133-5459",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004930&bnefType=all&svcId=611000000144"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "seoul": true,
+   "ageMax": 39
+  },
+  "notes": [
+   "고교 졸업예정자부터 39세 이하까지가 대상입니다."
+  ],
+  "source": "정부24",
+  "sourceUpdated": "2026-03-30"
+ },
+ {
+  "id": "g-313000000127",
+  "name": "마포구 청년 취업준비 비용 지원",
+  "level": "자치구",
+  "need": "취업 지원",
+  "interests": [
+   "job"
+  ],
+  "agency": "서울특별시 마포구",
+  "benefit": "자격시험 응시료와 면접 헤어·메이크업 비용을 1인당 최대 10만원까지 실비 지원(어학 19종, 한국사능력검정시험, 국가공인자격증 888종)",
+  "target": "○ 신청대상: 19세~39세 청년 중 아래 요건 모두 충족하는 자\n- 연령 : 신청일 기준 19세 ~ 39세 이하\n- 주소 : 신청일 기준 마포구에 주민등록을 두고 있는 청년\n- 미취업 : 신청일 기준 미취업자 및 사업자등록사실이 없는 자\n*민간 취업지원을 위해 동행일자리 등 정부 일자리 참여자 지원 가능(별도 증빙 필요)\n*3개월 이하 또는 주30시간 이하 단기근로자의 경우 지원 가능(별도 증빙 필요)\n- 응시기준 :\n· (자격시험) 당해연도 1월 1일 이후 실시한 시험의 응시자\n· (헤어·메이크업) 당해연도 1월 1일 이후 실시한 면접의 응시자",
+  "how": "방문 신청. 문의 마포구청 문화경제국 청년정책과 02-3153-8643",
+  "status": "접수",
+  "statusText": "신청기한: 2026.02.02~2026.12.11",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128502&bnefType=all&svcId=313000000127"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "district": "마포구",
+   "ageMin": 19,
+   "ageMax": 39,
+   "work": [
+    "미취업"
+   ],
+   "workMaybe": [
+    "근로"
+   ]
+  },
+  "notes": [
+   "올해 1월 1일 이후에 치른 자격시험과 면접이 대상이고 통합 1회만 신청할 수 있습니다.",
+   "3개월 이하 또는 주 30시간 이하 단기근로자는 증빙을 내면 지원할 수 있습니다."
+  ],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-15",
+  "opens": "2026-02-02",
+  "deadline": "2026-12-11"
+ },
+ {
+  "id": "g-313000000155",
+  "name": "마포구 청년 면접정장 대여",
+  "level": "자치구",
+  "need": "취업 지원",
+  "interests": [
+   "job"
+  ],
+  "agency": "서울특별시 마포구",
+  "benefit": "면접 정장 무상 대여(2박3일)",
+  "target": "마포구 구직청년",
+  "how": "정부24 온라인 신청. 문의 마포구청 문화경제국 청년정책과 02-3153-8643",
+  "status": "접수",
+  "statusText": "신청기한: 2026.01.26~2026.12.18",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149716&bnefType=all&svcId=313000000155"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "district": "마포구",
+   "work": [
+    "미취업"
+   ],
+   "workMaybe": [
+    "근로",
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-11",
+  "opens": "2026-01-26",
+  "deadline": "2026-12-18"
+ },
+ {
+  "id": "g-B55370100044",
+  "name": "청년미래적금",
+  "level": "국가",
+  "need": "자산 형성",
+  "interests": [
+   "money"
+  ],
+  "agency": "서민금융진흥원",
+  "benefit": "3년 동안 월 최대 50만원까지 넣는 적금. 정부기여금으로 월 납입금액의 6%(일반형) 또는 12%(우대형)를 더해 주고 이자소득은 비과세",
+  "target": "○ 가입대상 : 개인소득 및 가구소득 기준을 모두 충족하는 19~34세 청년\n- (개인소득) 총급여 7,500만원(종합소득 6,300만원) 이하 또는 연매출 3억원 이하\n- (가구소득) 기준중위소득 200% 이하",
+  "how": "문의 서민금융콜센터 1397",
+  "status": "기타",
+  "statusText": "신청기한: '26.6월 출시",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2182516&bnefType=all&svcId=B55370100044"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "annualIncomeMax": 7500
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-13",
+  "manual": "가구소득이 기준 중위소득 200% 이하여야 하고, 정부기여금은 총급여 6,000만원 이하 등 소득 구간에 따라 달라집니다."
+ },
+ {
+  "id": "g-135200005013",
+  "name": "청년내일저축계좌",
+  "level": "국가",
+  "need": "자산 형성",
+  "interests": [
+   "money"
+  ],
+  "agency": "보건복지부",
+  "benefit": "본인 적립금(월 10~50만원)에 정부지원금(30만원)을 매칭",
+  "target": "ㅇ 연령, 개인소득, 가구소득 3가지 모두 충족한 자\n(가입연령) 신청 당시 만15~39세 이하\n(소득기준) 월 10만원 이상 근로, 사업 소득 발생\n(가구소득) 기준 중위소득 50% 이하",
+  "how": "온라인 신청, 방문 신청. 문의 보건복지상담센터 129",
+  "status": "접수",
+  "statusText": "신청기한: 2026.05.04~2026.05.20",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805494&bnefType=all&svcId=135200005013"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 15,
+   "ageMax": 39,
+   "work": [
+    "근로"
+   ],
+   "median": 50
+  },
+  "notes": [
+   "월 10만원 이상 근로, 사업 소득이 있어야 합니다."
+  ],
+  "source": "정부24",
+  "sourceUpdated": "2026-09-07",
+  "opens": "2026-05-04",
+  "deadline": "2026-05-20"
+ },
+ {
+  "id": "g-B55370100009",
+  "name": "햇살론유스",
+  "level": "국가",
+  "need": "대출과 보증",
+  "interests": [
+   "money"
+  ],
+  "agency": "서민금융진흥원",
+  "benefit": "1인당 총 1,200만원 안에서 보증부 대출. 금리 4.0% 고정(사회적배려대상자는 1.9%), 보증료 0.5~1.0% 별도",
+  "target": "○ 보증신청일 현재 연령이 만 19세 이상~ 만 34세 이하이면서 연소득이 35백만원 이하인 청년\n- 취업준비생(대학생, 미취업청년 등)\n- 사회초년생(중소기업에 재직한 지 1년 이하인 자)\n- 청년사업자(창업 1년 이내 개인사업자)\n※ 취업준비생은 직접보증만 가능",
+  "how": "문의 서민금융통합콜센터 1397",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000802&bnefType=all&svcId=B55370100009"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "annualIncomeMax": 3500
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-13",
+  "manual": "취업준비생(대학생, 미취업청년), 중소기업 재직 1년 이하 사회초년생, 창업 1년 이내 청년사업자가 대상입니다."
+ },
+ {
+  "id": "g-B55370100042",
+  "name": "미소금융 청년 미래이음 대출",
+  "level": "국가",
+  "need": "대출과 보증",
+  "interests": [
+   "money"
+  ],
+  "agency": "서민금융진흥원",
+  "benefit": "무담보·무보증 대출 최대 5백만원, 금리 4.5% 이내",
+  "target": "○ 아래의 한가지 기준을 충족하는 19세 이상 34세 이하 청년\n- 차상위계층 이하인자\n- 개인신용평점이 하위 100분의 20에 해당하는 자\n- 근로장려금 신청자격 요건에 해당하는 자",
+  "how": "방문 신청. 문의 서민금융콜센터 1397",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2179116&bnefType=all&svcId=B55370100042"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 19,
+   "ageMax": 34
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-11-13",
+  "manual": "차상위계층 이하, 개인신용평점 하위 20%, 근로장려금 신청자격 가운데 하나에 해당해야 합니다."
+ },
+ {
+  "id": "g-161300000104",
+  "name": "K-패스",
+  "level": "국가",
+  "need": "교통과 문화",
+  "interests": [
+   "life"
+  ],
+  "agency": "국토교통부",
+  "benefit": "월 15회 이상 대중교통을 타면 지출액의 일정 비율 환급(월 최대 60회). 청년층(만 19~34세)은 30%, 일반층은 20%",
+  "target": "○ 지원조건\n- K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자\n- 만 19세 이상의 국민\n- 청년층 : 청년기본법에 따른 만19~34세 국민\n- 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층",
+  "how": "온라인 신청. 문의 K-패스 고객센터 031-427-4415",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143816&bnefType=all&svcId=161300000104"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 19
+  },
+  "notes": [
+   "K-패스 사업에 참여하는 지자체에 주민등록이 되어 있어야 합니다."
+  ],
+  "source": "정부24",
+  "sourceUpdated": "2026-05-08"
+ },
+ {
+  "id": "g-137100000239",
+  "name": "청년 문화예술패스",
+  "level": "국가",
+  "need": "교통과 문화",
+  "interests": [
+   "life"
+  ],
+  "agency": "문화체육관광부",
+  "benefit": "공연(연극, 뮤지컬, 클래식, 콘서트 등), 전시, 영화 관람비 지원",
+  "target": "19세~20세 청년('26년 기준 2006~2007년 출생자)\n* 2025년 포인트 사용자 신청 불가",
+  "how": "온라인 신청. 문의 청년문화예술패스 고객센터 1577-1968",
+  "status": "접수",
+  "statusText": "신청기한: 2026.02.25.~2026.06.30.",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2147893&bnefType=all&svcId=137100000239"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "ageMin": 19,
+   "ageMax": 20
+  },
+  "notes": [
+   "지원 금액은 정부24에 적혀 있지 않습니다."
+  ],
+  "source": "정부24",
+  "sourceUpdated": "2026-07-27",
+  "manual": "'26년 기준 2006~2007년 출생자가 대상이고, 2025년 포인트 사용자는 신청할 수 없습니다.",
+  "opens": "2026-02-25",
+  "deadline": "2026-06-30"
+ },
+ {
+  "id": "g-611000019625",
+  "name": "서울청년문화패스",
+  "level": "서울시",
+  "need": "교통과 문화",
+  "interests": [
+   "life"
+  ],
+  "agency": "서울특별시",
+  "benefit": "연극, 뮤지컬, 클래식, 전시 등 문화예술 관람에 쓰는 문화이용권 지원",
+  "target": "ㅇ 연령요건 : 21세~24세 청년('26년 기준, 2002~2005년생)\n- 의무복무 제대군인은 복무기간별 최대 3년 이내 지원연령 가산\nㅇ 주거요건 : 신청일 기준 주민등록상, 외국인등록대장상 서울 거주\nㅇ 소득요건 : 생애 최초 수혜자만 신청 가능, 건강보험료 기준 중위소득 150% 이하",
+  "how": "온라인 신청. 문의 서울청년문화패스 콜센터 1533-3427",
+  "status": "기타",
+  "statusText": "신청기한: 공고문, 보도자료 등을 통해 공지",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149917&bnefType=all&svcId=611000019625"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "seoul": true,
+   "ageMin": 21,
+   "ageMax": 27,
+   "median": 150
+  },
+  "notes": [
+   "지원 금액은 정부24에 적혀 있지 않습니다."
+  ],
+  "source": "정부24",
+  "sourceUpdated": "2026-09-09",
+  "manual": "'26년 기준 2002~2005년생(21~24세)이 대상이고 의무복무 제대군인만 최대 3년까지 나이를 더 인정합니다. 생애 처음 받는 사람만 신청할 수 있습니다."
+ },
+ {
+  "id": "g-135200005045",
+  "name": "전국민 마음투자 지원",
+  "level": "국가",
+  "need": "마음과 건강",
+  "interests": [
+   "life"
+  ],
+  "agency": "보건복지부",
+  "benefit": "심리 검사와 심리 상담 바우처. 회당 최소 50분, 120일 안에 총 8회. 본인 부담금은 소득에 따라 0%~30%",
+  "target": "○ 우울·불안 등 정서적 어려움이 있는 국민 중 아래 기준에 해당하는 자로, 나이 및 소득 기준은 없음\n① 정신건강복지센터, 대학교 상담 센터, 청소년상담복지센터, Wee센터/Wee클래스 등에서 심리 상담이 필요하다고 인정하는 주민\n② 정신 의료 기관 등에서 우울·불안 등으로 인하여 심리 상담이 필요하다고 인정하는 주민\n③ 국가 건강 검진 중 정신 건강 검사 결과에서 중간 정도 이상의 우울이 확인된 주민\n④ 자립 준비 청년 및 보호 연장 아동\n⑤ 서비스 신청 일로부터 5년 이내의 재난 피해를 입은 본인 또는 재난 피해로 사망한 자(실종자 포함)의 유가족",
+  "how": "온라인 신청. 문의 보건복지상담센터 129",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2157916&bnefType=all&svcId=135200005045"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {},
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-04-21",
+  "manual": "상담센터나 의료기관에서 심리 상담이 필요하다고 인정받는 등 정해진 기준 가운데 하나에 해당해야 합니다(나이, 소득 기준 없음)."
+ },
+ {
+  "id": "g-611000019640",
+  "name": "서울마음편의점",
+  "level": "서울시",
+  "need": "마음과 건강",
+  "interests": [
+   "life"
+  ],
+  "agency": "서울특별시",
+  "benefit": "외로움 자가 진단과 상담, 소통 공간. 종합사회복지관 17개소, 1인가구지원센터 2개소에서 운영",
+  "target": "○ 외로운 서울시민 누구나",
+  "how": "방문 신청. 문의 다산 콜센터 02-120",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159263&bnefType=all&svcId=611000019640"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "seoul": true
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-10-23"
+ },
+ {
+  "id": "g-B27000100029",
+  "name": "무료 소송대리 (청년 미취업자, 대학생)",
+  "level": "국가",
+  "need": "생활과 안전",
+  "interests": [
+   "life"
+  ],
+  "agency": "대한법률구조공단",
+  "benefit": "무료 법률상담과 무료 소송대리",
+  "target": "○ 청년미취업자 및 대학생\n- 건강보험료 본인부담금 합산액이 기준중위소득 125% 이하인 자",
+  "how": "온라인 신청, 방문 신청. 문의 (국번없이)132 법률상담 콜센타 132",
+  "status": "상시",
+  "statusText": "신청기한: 상시신청",
+  "links": [
+   {
+    "label": "정부24",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001196&bnefType=all&svcId=B27000100029"
+   }
+  ],
+  "checkedAt": "2026-12-11",
+  "rule": {
+   "work": [
+    "미취업",
+    "학생"
+   ]
+  },
+  "notes": [],
+  "source": "정부24",
+  "sourceUpdated": "2026-01-28",
+  "manual": "건강보험료 본인부담금 합산액이 기준 중위소득 125% 이하여야 합니다."
+ }
+]

@@ -7,7 +7,8 @@ import LoadingFeed from "@/components/LoadingFeed";
 import { useProfile } from "@/lib/filter-context";
 import { useSubscriptions } from "@/lib/use-subscriptions";
 import { matchAll, sortByUpcoming, type MatchResult } from "@/lib/match";
-import type { SubscriptionType } from "@/types/subscription";
+import Link from "next/link";
+import { ALL_QUESTIONS, type SubscriptionType } from "@/types/subscription";
 
 const FILTER_CHIPS: { value: "all" | "eligible" | SubscriptionType; label: string }[] = [
   { value: "all", label: "전체" },
@@ -21,8 +22,10 @@ const FILTER_CHIPS: { value: "all" | "eligible" | SubscriptionType; label: strin
 ];
 
 export default function SubscriptionsPage() {
-  const { profile } = useProfile();
+  const { profile, mounted } = useProfile();
   const { subscriptions, isLoading, isError, isSample } = useSubscriptions();
+  // 첫 화면에서 아직 답하지 않은 조건은 기본값으로 판정되므로 그 사실을 알린다.
+  const unanswered = mounted && ALL_QUESTIONS.some((q) => !profile.answered.includes(q));
   const [chip, setChip] = useState<string>("all");
 
   const allResults = useMemo(() => {
@@ -74,6 +77,16 @@ export default function SubscriptionsPage() {
           </div>
         </div>
       </header>
+
+      {unanswered && (
+        <div className="mx-4 mt-1 mb-3 p-3 rounded-xl bg-toss-blue-light text-sm text-toss-gray-900 break-keep">
+          아직 답하지 않은 조건은 기본값으로 판정했어요.{" "}
+          <Link href="/settings" className="text-toss-blue font-semibold">
+            내 조건
+          </Link>
+          에서 확인하고 저장하면 정확해져요.
+        </div>
+      )}
 
       {isLoading ? (
         <LoadingFeed />

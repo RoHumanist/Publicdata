@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useProfile } from "@/lib/filter-context";
-import type { Housing, SubscriptionType, UserProfile, Work } from "@/types/subscription";
+import { ALL_QUESTIONS, type Housing, type SubscriptionType, type UserProfile, type Work } from "@/types/subscription";
+import { INTERESTS } from "@/lib/interests";
+import type { Interest } from "@/types/program";
 
 /* ── 지역 데이터: 시·도 → 시·군·구 ── */
 const REGIONS: { code: string; name: string; group: string; subs?: string[] }[] = [
@@ -109,15 +111,40 @@ export default function ProfileForm({ isOnboarding }: Props) {
     });
   };
 
+  const toggleInterest = (id: Interest) => {
+    update({
+      interests: profile.interests.includes(id)
+        ? profile.interests.filter((v) => v !== id)
+        : [...profile.interests, id],
+    });
+  };
+
   const handleSave = () => {
-    save();
+    // 이 화면에서 저장하면 모든 조건을 직접 확인한 것으로 본다.
+    save({ answered: ALL_QUESTIONS });
     if (isOnboarding) {
-      router.push("/subscriptions");
+      router.push("/");
     }
   };
 
   return (
     <div className="pb-32">
+      {/* 관심사 */}
+      <Section title="관심사" hint="첫 화면에서 이 관심사의 혜택을 골라 드려요">
+        <div className="flex flex-wrap gap-2">
+          {INTERESTS.map((i) => (
+            <Chip
+              key={i.id}
+              selected={profile.interests.includes(i.id)}
+              onClick={() => toggleInterest(i.id)}
+              label={i.label}
+            />
+          ))}
+        </div>
+      </Section>
+
+      <Divider />
+
       {/* 기본 정보 */}
       <Section title="기본 정보">
         <Row label="나이">
@@ -226,7 +253,7 @@ export default function ProfileForm({ isOnboarding }: Props) {
       <Divider />
 
       {/* 관심 유형 */}
-      <Section title="관심 유형" hint="선택 안 하면 전체">
+      <Section title="청약 관심 유형" hint="청약 공고를 볼 때 써요. 선택 안 하면 전체">
         <div className="space-y-2">
           {SUB_TYPES.map(({ value, label, desc }) => (
             <button
@@ -250,7 +277,7 @@ export default function ProfileForm({ isOnboarding }: Props) {
       <Divider />
 
       {/* 관심 지역 */}
-      <Section title="관심 지역">
+      <Section title="청약 관심 지역">
         <div className="space-y-3">
           {/* 전국 전체 버튼 */}
           <button
@@ -369,7 +396,7 @@ export default function ProfileForm({ isOnboarding }: Props) {
               : "bg-toss-gray-200 text-toss-gray-500"
           }`}
         >
-          {isOnboarding ? "청약 보러가기" : dirty ? "저장하기" : "변경사항 없음"}
+          {isOnboarding ? "혜택 보러가기" : dirty ? "저장하기" : "변경사항 없음"}
         </button>
       </div>
     </div>

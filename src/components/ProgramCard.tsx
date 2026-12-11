@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { ProgramMatch, LiveStatus } from "@/lib/match-programs";
+import { QUESTIONS } from "@/lib/questions";
 import type { ProgramLevel } from "@/types/program";
 
 const LEVEL_COLORS: Record<ProgramLevel, string> = {
@@ -23,7 +24,10 @@ const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8, 10))}`;
 
 export default function ProgramCard({ match }: { match: ProgramMatch }) {
   const [open, setOpen] = useState(false);
-  const { program: p, verdict, reasons, checks, live } = match;
+  const { program: p, verdict, reasons, checks, asks, live } = match;
+
+  // 정부24에서 가져온 제도는 걸리는 조건이 없어도 "확인"까지만 판정한다. 그때는 말을 따로 쓴다.
+  const sourceOnly = verdict === "확인" && p.source === "정부24" && checks.length === 1;
 
   const period =
     p.opens && p.deadline
@@ -69,11 +73,26 @@ export default function ProgramCard({ match }: { match: ProgramMatch }) {
           {verdict === "가능" && (
             <p className="font-semibold text-toss-blue">입력한 조건으로는 해당 가능</p>
           )}
-          {verdict === "확인" && (
+          {sourceOnly && (
+            <div>
+              <p className="font-semibold text-toss-blue">답한 조건으로는 해당돼 보여요</p>
+              <p className="text-toss-gray-500 mt-0.5 break-keep">
+                정부24에 등록된 내용이라 세부 자격은 공식 페이지에서 확인해야 해요
+              </p>
+            </div>
+          )}
+          {verdict === "확인" && !sourceOnly && (
             <div>
               <p className="font-semibold text-amber-600">확인이 필요한 조건이 있어요</p>
               <p className="text-toss-gray-700 mt-0.5 break-keep">{checks[0]}</p>
             </div>
+          )}
+          {verdict === "미정" && (
+            <p className="text-toss-gray-700 break-keep">
+              <span className="font-semibold text-toss-gray-900">조건을 더 알려 주면 판정해요</span>
+              {" · "}
+              {asks.map((q) => QUESTIONS[q].short).join(", ")}
+            </p>
           )}
           {verdict === "불가" && (
             <p className="text-toss-gray-700 break-keep">
@@ -88,7 +107,7 @@ export default function ProgramCard({ match }: { match: ProgramMatch }) {
       {open && (
         <div className="px-4 pb-4 -mt-1 space-y-3 text-sm">
           <Field label="운영 기관" text={p.agency} />
-          <Field label="대상" text={p.target} />
+          <Field label="대상" text={p.target} pre />
           <Field label="신청" text={p.how} />
           <Field label="지금 상태" text={p.statusText} />
 
@@ -119,18 +138,24 @@ export default function ProgramCard({ match }: { match: ProgramMatch }) {
               </a>
             ))}
           </div>
-          <p className="text-xs text-toss-gray-500">{p.checkedAt}에 공식 페이지에서 확인한 내용이에요.</p>
+          <p className="text-xs text-toss-gray-500 break-keep">
+            {p.source === "정부24"
+              ? `정부24 공공서비스 정보를 ${p.checkedAt}에 가져온 내용이에요${
+                  p.sourceUpdated ? ` (정부24 수정일 ${p.sourceUpdated})` : ""
+                }. 공식 누리집과 다를 수 있어요.`
+              : `${p.checkedAt}에 공식 페이지에서 확인한 내용이에요.`}
+          </p>
         </div>
       )}
     </article>
   );
 }
 
-function Field({ label, text }: { label: string; text: string }) {
+function Field({ label, text, pre }: { label: string; text: string; pre?: boolean }) {
   return (
     <div>
       <p className="text-xs font-bold text-toss-gray-500 mb-0.5">{label}</p>
-      <p className="text-toss-gray-900 leading-relaxed break-keep">{text}</p>
+      <p className={`text-toss-gray-900 leading-relaxed break-keep ${pre ? "whitespace-pre-line" : ""}`}>{text}</p>
     </div>
   );
 }

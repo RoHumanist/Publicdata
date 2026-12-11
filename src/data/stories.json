@@ -1,0 +1,17 @@
+[
+ { "program": "g-SD0000004508", "interest": "campus", "who": "서울 소재 대학 2학년", "detail": "학자금 지원 3구간", "gets": "등록금에서 연 600만원" },
+ { "program": "p41", "interest": "job", "who": "서울에 사는 취업준비생", "detail": "졸업 뒤 미취업", "gets": "월 50만원씩 최대 6개월" },
+ { "program": "p33", "interest": "rent", "who": "서울에서 월세 사는 청년", "detail": "무주택, 월세 60만원 이하", "gets": "월 최대 20만원, 12개월 240만원" },
+ { "program": "g-B55370100044", "interest": "money", "who": "중소기업에 다니는 청년", "detail": "청년미래적금 우대형", "gets": "월 50만원까지 넣으면 정부가 12% 더" },
+ { "program": "g-154300005045", "interest": "campus", "who": "참여 대학에 다니는 자취생", "detail": "전국 220개 대학", "gets": "아침밥 한 끼 1,000원" },
+ { "program": "g-313000000127", "interest": "job", "who": "마포구에 사는 구직 청년", "detail": "만 19~39세, 미취업", "gets": "응시료와 면접 준비 비용 최대 10만원" },
+ { "program": "g-161300000104", "interest": "life", "who": "대중교통으로 다니는 청년", "detail": "만 19~34세, 월 15회 이상", "gets": "교통비의 30% 환급" },
+ { "program": "p14", "interest": "house", "who": "서울에서 자취하는 대학생, 취업준비생", "detail": "무주택 미혼", "gets": "시중시세 40%~50% 수준 임대료" },
+ { "program": "g-149200005007", "interest": "job", "who": "구직 활동 중인 저소득 청년", "detail": "국민취업지원제도 I유형", "gets": "구직촉진수당 월 60~100만원, 6개월" },
+ { "program": "g-GES000000120", "interest": "campus", "who": "교내에서 일하는 근로장학생", "detail": "'26년도 기준", "gets": "시간당 10,320원" },
+ { "program": "p19", "interest": "rent", "who": "월세 사는 직장인", "detail": "총급여 5,500만원 이하, 무주택", "gets": "연말정산에서 월세액의 17% 세액공제" },
+ { "program": "p40", "interest": "money", "who": "서울에서 일하는 청년", "detail": "근로 중, 소득 기준 있음", "gets": "저축 금액의 100%를 추가 적립" },
+ { "program": "g-611000000144", "interest": "job", "who": "면접을 앞둔 서울 청년", "detail": "39세 이하", "gets": "면접 정장 무료 대여, 3박 4일씩 연 10회" },
+ { "program": "p03", "interest": "rent", "who": "전세를 구하는 무주택 청년", "detail": "만 19~34세", "gets": "전세 대출 최대 1.5억원, 연 2.2%~3.3%" },
+ { "program": "p55", "interest": "life", "who": "혼자 이사하는 서울 1인 가구", "detail": "이사 당일 1회", "gets": "최대 6시간 무료 동행" }
+]

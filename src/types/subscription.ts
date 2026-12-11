@@ -1,3 +1,5 @@
+import type { Interest } from "./program";
+
 /* ── 청약 유형 ── */
 export type SubscriptionType =
   | "민간분양"
@@ -81,6 +83,10 @@ export interface Conditions {
 export type Housing = "월세" | "전세" | "자가" | "가족과 거주";
 export type Work = "근로" | "미취업" | "학생";
 
+/** 조건을 묻는 질문. 답한 질문만 판정에 쓰고, 답하지 않은 조건은 추측하지 않는다. */
+export type QuestionId = "age" | "where" | "work" | "home" | "income" | "own" | "account";
+export const ALL_QUESTIONS: QuestionId[] = ["age", "where", "work", "home", "income", "own", "account"];
+
 export interface UserProfile {
   // 기본
   age: number;
@@ -115,6 +121,8 @@ export interface UserProfile {
   // 관심
   regions: string[];
   types: SubscriptionType[];
+  interests: Interest[]; // 첫 화면에서 고른 관심사
+  answered: QuestionId[]; // 답한 질문
 }
 
 export const DEFAULT_PROFILE: UserProfile = {
@@ -140,4 +148,6 @@ export const DEFAULT_PROFILE: UserProfile = {
   work: "근로",
   regions: [],
   types: [],
+  interests: [],
+  answered: [],
 };
