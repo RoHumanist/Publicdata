@@ -1,4 +1,4 @@
-import type { Interest } from "./program";
+import type { Track } from "./program";
 
 /* ── 청약 유형 ── */
 export type SubscriptionType =
@@ -121,7 +121,7 @@ export interface UserProfile {
   // 관심
   regions: string[];
   types: SubscriptionType[];
-  interests: Interest[]; // 첫 화면에서 고른 관심사
+  tracks: Track[]; // 첫 화면에서 고른 갈래(대학생, 창업, 도전)
   answered: QuestionId[]; // 답한 질문
 }
 
@@ -148,6 +148,6 @@ export const DEFAULT_PROFILE: UserProfile = {
   work: "근로",
   regions: [],
   types: [],
-  interests: [],
+  tracks: [],
   answered: [],
 };

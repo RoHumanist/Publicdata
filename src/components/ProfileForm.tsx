@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useProfile } from "@/lib/filter-context";
 import { ALL_QUESTIONS, type Housing, type SubscriptionType, type UserProfile, type Work } from "@/types/subscription";
-import { INTERESTS } from "@/lib/interests";
-import type { Interest } from "@/types/program";
+import { TRACKS } from "@/lib/tracks";
+import type { Track } from "@/types/program";
 
 /* ── 지역 데이터: 시·도 → 시·군·구 ── */
 const REGIONS: { code: string; name: string; group: string; subs?: string[] }[] = [
@@ -111,12 +111,9 @@ export default function ProfileForm({ isOnboarding }: Props) {
     });
   };
 
-  const toggleInterest = (id: Interest) => {
-    update({
-      interests: profile.interests.includes(id)
-        ? profile.interests.filter((v) => v !== id)
-        : [...profile.interests, id],
-    });
+  const tracks = profile.tracks ?? [];
+  const toggleTrack = (id: Track) => {
+    update({ tracks: tracks.includes(id) ? tracks.filter((v) => v !== id) : [...tracks, id] });
   };
 
   const handleSave = () => {
@@ -129,16 +126,11 @@ export default function ProfileForm({ isOnboarding }: Props) {
 
   return (
     <div className="pb-32">
-      {/* 관심사 */}
-      <Section title="관심사" hint="첫 화면에서 이 관심사의 혜택을 골라 드려요">
+      {/* 갈래 */}
+      <Section title="지금 하는 일" hint="첫 화면에서 여기에 맞는 정책을 골라 드려요">
         <div className="flex flex-wrap gap-2">
-          {INTERESTS.map((i) => (
-            <Chip
-              key={i.id}
-              selected={profile.interests.includes(i.id)}
-              onClick={() => toggleInterest(i.id)}
-              label={i.label}
-            />
+          {TRACKS.map((t) => (
+            <Chip key={t.id} selected={tracks.includes(t.id)} onClick={() => toggleTrack(t.id)} label={t.label} />
           ))}
         </div>
       </Section>

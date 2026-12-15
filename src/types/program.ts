@@ -4,8 +4,11 @@ import type { Housing, Work } from "./subscription";
 
 export type ProgramLevel = "국가" | "서울시" | "자치구";
 
-/** 관심사. 첫 화면에서 고르고, 제도를 이 기준으로 묶어 보여 준다. */
-export type Interest = "rent" | "house" | "job" | "campus" | "money" | "life";
+/**
+ * 갈래. 이 앱이 맡는 세 대상이다(2026-12-15 결정): 대학생, 창업하는 청년, 도전하는 청년.
+ * 첫 화면에서 고르고, 제도를 이 기준으로 묶어 보여 준다. 어느 갈래에도 들지 않는 제도는 "그 밖의 혜택"이다.
+ */
+export type Track = "student" | "startup" | "challenge";
 
 export type ProgramNeed =
   | "월세와 현금"
@@ -19,7 +22,12 @@ export type ProgramNeed =
   | "취업 지원"
   | "자산 형성"
   | "교통과 문화"
-  | "마음과 건강";
+  | "마음과 건강"
+  | "창업 자금"
+  | "창업 융자와 보증"
+  | "창업 공간"
+  | "창업 교육과 자문"
+  | "해외 진출";
 
 /** 상시: 연중 운영, 접수: 날짜가 정해진 접수, 마감: 올해 모집 종료, 기타: 확인 필요 */
 export type ProgramStatus = "상시" | "접수" | "마감" | "기타";
@@ -72,7 +80,7 @@ export interface Program {
   manual?: string; // 프로필로 판정할 수 없는 핵심 조건
   opens?: string; // 접수 시작 (YYYY-MM-DD)
   deadline?: string; // 접수 마감 (YYYY-MM-DD)
-  interests: Interest[];
+  tracks: Track[];
   /** 정부24 API에서 가져온 제도. 값이 없으면 공식 누리집을 직접 읽어 정리한 제도다. */
   source?: "정부24";
   sourceUpdated?: string; // 정부24 레코드가 마지막으로 수정된 날

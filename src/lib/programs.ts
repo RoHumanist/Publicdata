@@ -1,10 +1,10 @@
 import surveyed from "@/data/programs.json";
 import gov24 from "@/data/programs-gov24.json";
 import districts from "@/data/programs-districts.json";
-import type { Interest, Program } from "@/types/program";
-import { interestsOf, NEED_BY_ID } from "./interests";
+import type { Program } from "@/types/program";
+import { tracksOf, NEED_BY_ID } from "./tracks";
 
-type Raw = Omit<Program, "interests"> & { interests?: Interest[] };
+type Raw = Omit<Program, "tracks">;
 
 /**
  * 자치구는 강남구, 서초구, 송파구, 마포구만 다룬다(2026-12-10 결정).
@@ -26,7 +26,8 @@ const REPLACED = new Set(ALL.map((p) => p.replaces).filter(Boolean));
 export const PROGRAMS: Program[] = ALL
   .filter(inScope)
   .filter((p) => !REPLACED.has(p.id))
-  .map((p) => ({ ...p, interests: p.interests ?? interestsOf(p), need: NEED_BY_ID[p.id] ?? p.need }));
+  // 갈래는 조사표의 분류(need)로 정하고, 카드에는 고친 분류를 보여 준다.
+  .map((p) => ({ ...p, tracks: tracksOf(p), need: NEED_BY_ID[p.id] ?? p.need }));
 
 export const PROGRAMS_CHECKED_AT = "2026-12-10";
 export const GOV24_FETCHED_AT = (gov24 as Raw[])[0]?.checkedAt ?? "";
@@ -41,4 +42,6 @@ const CHECKED_DATES = [...new Set([PROGRAMS_CHECKED_AT, GOV24_OFFICIAL_AT, DISTR
 /** 화면 아래에 붙이는 출처 문장 */
 export const SOURCE_NOTE =
   `제도 내용은 ${CHECKED_DATES.join("과 ")}에 공식 누리집에서 확인한 것이에요.` +
-  (GOV24_UNVERIFIED > 0 ? ` 공식 누리집을 열지 못한 ${GOV24_UNVERIFIED}건은 ${GOV24_FETCHED_AT}에 정부24에서 가져온 내용이에요.` : "");
+  (GOV24_UNVERIFIED > 0
+    ? ` 공식 누리집과 아직 대조하지 못한 ${GOV24_UNVERIFIED}건은 ${GOV24_FETCHED_AT}에 정부24에서 가져온 내용이라 "확인 필요"로 보여요.`
+    : "");

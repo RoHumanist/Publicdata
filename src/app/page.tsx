@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useProfile } from "@/lib/filter-context";
 import { PROGRAMS, SOURCE_NOTE } from "@/lib/programs";
 import { LIVE_ORDER, matchPrograms } from "@/lib/match-programs";
-import { INTERESTS, INTEREST_LABEL } from "@/lib/interests";
+import { TRACKS, TRACK_PEOPLE } from "@/lib/tracks";
 import { STORIES, type Story } from "@/lib/stories";
 import { answerSummary, nextQuestion } from "@/lib/questions";
-import type { Interest } from "@/types/program";
+import type { Track } from "@/types/program";
 import type { QuestionId, UserProfile } from "@/types/subscription";
 import BottomNav from "@/components/BottomNav";
 import StoryStrip from "@/components/StoryStrip";
@@ -16,14 +16,14 @@ import QuestionCard from "@/components/QuestionCard";
 import ProgramCard from "@/components/ProgramCard";
 
 const COUNT = Object.fromEntries(
-  INTERESTS.map((i) => [i.id, PROGRAMS.filter((p) => p.interests.includes(i.id)).length])
-) as Record<Interest, number>;
+  TRACKS.map((t) => [t.id, PROGRAMS.filter((p) => p.tracks.includes(t.id)).length])
+) as Record<Track, number>;
 
 const SHOWN = 4;
 
 /**
- * 첫 화면. 다른 청년이 받는 혜택(예시)을 먼저 보여 주고, 관심사를 묻고,
- * 그 관심사의 혜택을 보여 준 다음 조건을 하나씩 물어 목록을 좁힌다.
+ * 첫 화면. 대학생, 창업하는 청년, 도전하는 청년이 받는 지원(예시)을 먼저 보여 주고,
+ * 어느 쪽인지 묻고, 그 갈래의 정책을 보여 준 다음 조건을 하나씩 물어 목록을 좁힌다.
  */
 export default function Home() {
   const { profile, commit, mounted } = useProfile();
@@ -32,10 +32,10 @@ export default function Home() {
   const feed = useRef<HTMLDivElement>(null);
   const ask = useRef<HTMLElement>(null);
 
-  const picked = useMemo(() => (mounted ? profile.interests : []), [mounted, profile.interests]);
+  const picked = useMemo(() => (mounted ? profile.tracks ?? [] : []), [mounted, profile.tracks]);
   const all = useMemo(() => matchPrograms(PROGRAMS, profile), [profile]);
   const mine = useMemo(
-    () => all.filter((m) => m.program.interests.some((i) => picked.includes(i))),
+    () => all.filter((m) => m.program.tracks.some((t) => picked.includes(t))),
     [all, picked]
   );
 
@@ -47,14 +47,14 @@ export default function Home() {
   }, [jump]);
   const toFeed = () => setJump((j) => ({ to: "feed", n: (j?.n ?? 0) + 1 }));
 
-  const toggle = (id: Interest) => {
+  const toggle = (id: Track) => {
     const adding = !picked.includes(id);
-    commit({ interests: adding ? [...picked, id] : picked.filter((i) => i !== id) });
+    commit({ tracks: adding ? [...picked, id] : picked.filter((t) => t !== id) });
     if (adding) toFeed();
   };
 
   const pickStory = (s: Story) => {
-    if (!picked.includes(s.interest)) commit({ interests: [...picked, s.interest] });
+    if (!picked.includes(s.track)) commit({ tracks: [...picked, s.track] });
     toFeed();
   };
 
@@ -75,24 +75,24 @@ export default function Home() {
   const out = mine.length - good.length - pending.length;
   const summary = answerSummary(profile);
 
-  // 고른 관심사의 사례를 앞에 둔다.
+  // 고른 갈래의 사례를 앞에 둔다.
   const stories = useMemo(
-    () => [...STORIES].sort((a, b) => Number(picked.includes(b.interest)) - Number(picked.includes(a.interest))),
+    () => [...STORIES].sort((a, b) => Number(picked.includes(b.track)) - Number(picked.includes(a.track))),
     [picked]
   );
-  const similar = STORIES.filter((s) => picked.includes(s.interest)).slice(0, 3);
-  const pickedLabel = picked.length === 1 ? `${INTEREST_LABEL[picked[0]]}에` : "고른 관심사에";
+  const similar = STORIES.filter((s) => picked.includes(s.track)).slice(0, 3);
+  const pickedPeople = picked.length === 1 ? TRACK_PEOPLE[picked[0]] : "비슷한 일을 하는 청년들은";
   const query = picked.join(",");
 
   return (
     <div className="pb-24 [overflow-anchor:none]">
       {/* 1. 다른 청년이 받는 혜택 */}
       <header className="px-5 pt-12 pb-4">
-        <p className="text-sm font-semibold text-toss-blue">청년 혜택 큐레이션</p>
+        <p className="text-sm font-semibold text-toss-blue">청년 정책 큐레이터</p>
         <h1 className="mt-1 text-[26px] font-bold leading-tight break-keep">
-          다른 청년들은
+          대학생, 창업, 도전.
           <br />
-          이런 혜택을 받고 있어요
+          이런 지원을 받고 있어요
         </h1>
         <p className="mt-2 text-sm text-toss-gray-500 leading-relaxed break-keep">
           실제 제도의 조건과 금액으로 만든 예시예요. 옆으로 넘겨 보세요.
@@ -100,46 +100,48 @@ export default function Home() {
       </header>
       <StoryStrip stories={stories} onPick={pickStory} />
 
-      {/* 2. 관심사 */}
+      {/* 2. 어느 쪽인지 */}
       <section className="px-5 pt-7">
-        <h2 className="text-xl font-bold break-keep">요즘 가장 관심 있는 건 뭐예요?</h2>
-        <p className="mt-1 text-sm text-toss-gray-500">여러 개를 골라도 돼요</p>
-        <div className="grid grid-cols-2 gap-2.5 mt-4">
-          {INTERESTS.map((i) => {
-            const on = picked.includes(i.id);
+        <h2 className="text-xl font-bold break-keep">지금 어떤 일을 하고 있어요?</h2>
+        <p className="mt-1 text-sm text-toss-gray-500">해당하는 것을 모두 골라 주세요</p>
+        <div className="mt-4 space-y-2.5">
+          {TRACKS.map((t) => {
+            const on = picked.includes(t.id);
             return (
               <button
-                key={i.id}
+                key={t.id}
                 type="button"
                 aria-pressed={on}
-                onClick={() => toggle(i.id)}
-                className={`flex flex-col items-start text-left p-3.5 rounded-2xl border-2 transition-colors ${
+                onClick={() => toggle(t.id)}
+                className={`w-full flex items-center gap-3 text-left p-4 rounded-2xl border-2 transition-colors ${
                   on ? "border-toss-blue bg-toss-blue-light" : "border-toss-gray-100 bg-white"
                 }`}
               >
-                <span className="text-xl" aria-hidden>
-                  {i.icon}
+                <span className="shrink-0 text-2xl" aria-hidden>
+                  {t.icon}
                 </span>
-                <p className={`mt-1 text-[15px] font-bold break-keep ${on ? "text-toss-blue" : "text-toss-gray-900"}`}>
-                  {i.label}
-                </p>
-                <p className="mt-0.5 text-xs text-toss-gray-500 break-keep">{i.hint}</p>
-                <p className="mt-1.5 text-xs font-semibold text-toss-gray-700 tabular-nums">제도 {COUNT[i.id]}개</p>
+                <span className="flex-1 min-w-0">
+                  <span className={`block text-[16px] font-bold break-keep ${on ? "text-toss-blue" : "text-toss-gray-900"}`}>
+                    {t.ask}
+                  </span>
+                  <span className="block mt-0.5 text-xs text-toss-gray-500 break-keep">{t.hint}</span>
+                </span>
+                <span className="shrink-0 text-xs font-semibold text-toss-gray-700 tabular-nums">정책 {COUNT[t.id]}개</span>
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* 3. 고른 관심사의 혜택, 4. 조건 질문, 5. 내 목록 */}
+      {/* 3. 고른 갈래의 정책, 4. 조건 질문, 5. 내 목록 */}
       <div ref={feed} className="scroll-mt-4">
         {picked.length > 0 && (
           <>
             <section className="px-5 pt-9">
               <h2 className="text-xl font-bold leading-snug break-keep">
-                {pickedLabel} 관심 있는 청년들은
+                {pickedPeople}
                 <br />
-                이런 혜택을 받아요
+                이런 지원을 받아요
               </h2>
               {similar.length > 0 && (
                 <ul className="mt-4 space-y-2.5">
@@ -155,7 +157,7 @@ export default function Home() {
                 </ul>
               )}
               <p className="mt-3 text-sm text-toss-gray-700 break-keep">
-                이 관심사에 정리된 제도는 모두 <span className="font-bold text-toss-blue">{mine.length}개</span>예요.
+                여기에 맞춰 정리한 정책은 모두 <span className="font-bold text-toss-blue">{mine.length}개</span>예요.
                 조건을 알려 주면 받을 수 있는 것만 골라 드려요.
               </p>
             </section>
@@ -189,14 +191,14 @@ export default function Home() {
                 </div>
               ) : (
                 <div className="mx-4 p-4 rounded-2xl bg-toss-blue-light text-sm text-toss-gray-900 break-keep">
-                  알려 준 조건으로 모두 골랐어요. 관심사를 더 고르면 다른 혜택도 볼 수 있어요.
+                  알려 준 조건으로 모두 골랐어요. 위에서 다른 것을 더 고르면 그쪽 정책도 볼 수 있어요.
                 </div>
               )}
             </section>
 
             <section className="pt-8">
               <div className="px-5 pb-3">
-                <h2 className="text-xl font-bold break-keep">지금까지 고른 혜택</h2>
+                <h2 className="text-xl font-bold break-keep">지금까지 고른 정책</h2>
                 <p className="mt-1 text-sm text-toss-gray-500 break-keep">
                   받을 수 있어 보이는 것 <span className="font-bold text-toss-blue">{good.length}개</span>
                   {pending.length > 0 && <>, 조건을 더 알려 주면 정해지는 것 {pending.length}개</>}
@@ -222,19 +224,11 @@ export default function Home() {
                   </button>
                 )}
                 <Link
-                  href={`/programs?i=${query}`}
+                  href={`/programs?t=${query}`}
                   className="block w-full py-3.5 rounded-2xl bg-toss-gray-100 text-center text-sm font-semibold text-toss-gray-900"
                 >
                   국가, 서울시, 자치구로 나눠 보기
                 </Link>
-                {picked.includes("house") && (
-                  <Link
-                    href="/subscriptions"
-                    className="block w-full py-3.5 rounded-2xl bg-toss-gray-100 text-center text-sm font-semibold text-toss-gray-900"
-                  >
-                    지금 접수 중인 청약 공고 보기
-                  </Link>
-                )}
               </div>
             </section>
           </>

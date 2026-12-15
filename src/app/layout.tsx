@@ -4,8 +4,8 @@ import { Providers } from "./providers";
 import DevTools from "@/components/DevTools";
 
 export const metadata: Metadata = {
-  title: "청약알리미",
-  description: "관심사와 조건에 맞는 청년 혜택을 골라 드려요",
+  title: "청년 정책 큐레이터",
+  description: "대학생, 창업하는 청년, 도전하는 청년에게 맞는 정책을 골라 드려요",
 };
 
 export const viewport: Viewport = {

@@ -5,50 +5,55 @@ import Link from "next/link";
 import { useProfile } from "@/lib/filter-context";
 import { DISTRICTS, PROGRAMS, SOURCE_NOTE } from "@/lib/programs";
 import { matchPrograms } from "@/lib/match-programs";
-import { INTERESTS } from "@/lib/interests";
-import type { Interest, ProgramLevel } from "@/types/program";
+import { TRACKS } from "@/lib/tracks";
+import type { ProgramLevel, Track } from "@/types/program";
 import BottomNav from "@/components/BottomNav";
 import ProgramCard from "@/components/ProgramCard";
 
 const LEVELS: (ProgramLevel | "전체")[] = ["전체", "국가", "서울시", "자치구"];
-const IDS = INTERESTS.map((i) => i.id);
+/** 세 갈래와, 어느 갈래에도 들지 않는 "그 밖의 혜택" */
+type Group = Track | "etc";
+const GROUPS: { id: Group; label: string }[] = [...TRACKS.map((t) => ({ id: t.id as Group, label: t.label })), { id: "etc", label: "그 밖의 혜택" }];
+const IDS = GROUPS.map((g) => g.id);
 
 export default function ProgramsPage() {
   const { profile, mounted } = useProfile();
   const [level, setLevel] = useState<ProgramLevel | "전체">("전체");
-  const [picked, setPicked] = useState<Interest[]>([]);
+  const [picked, setPicked] = useState<Group[]>([]);
   const [showAll, setShowAll] = useState(false);
 
-  // 첫 화면에서 넘어올 때 고른 관심사를 주소(?i=job,campus)로 받는다.
+  // 첫 화면에서 넘어올 때 고른 갈래를 주소(?t=student,startup)로 받는다.
   useEffect(() => {
-    const raw = new URLSearchParams(window.location.search).get("i") ?? "";
-    const fromUrl = raw.split(",").filter((v): v is Interest => (IDS as string[]).includes(v));
+    const raw = new URLSearchParams(window.location.search).get("t") ?? "";
+    const fromUrl = raw.split(",").filter((v): v is Group => (IDS as string[]).includes(v));
     if (fromUrl.length > 0) setPicked(fromUrl);
   }, []);
 
   const all = useMemo(() => matchPrograms(PROGRAMS, profile), [profile]);
 
-  const inInterest = all.filter(
-    (m) => picked.length === 0 || m.program.interests.some((i) => picked.includes(i))
+  const inGroup = all.filter(
+    (m) =>
+      picked.length === 0 ||
+      (m.program.tracks.length === 0 ? picked.includes("etc") : m.program.tracks.some((t) => picked.includes(t)))
   );
-  const inLevel = inInterest.filter((m) => level === "전체" || m.program.level === level);
+  const inLevel = inGroup.filter((m) => level === "전체" || m.program.level === level);
   const shown = inLevel.filter((m) => showAll || m.verdict !== "불가");
 
   const count = (l: ProgramLevel | "전체") =>
-    inInterest.filter((m) => (l === "전체" || m.program.level === l) && m.verdict !== "불가").length;
+    inGroup.filter((m) => (l === "전체" || m.program.level === l) && m.verdict !== "불가").length;
   const possible = inLevel.filter((m) => m.verdict === "가능").length;
   const toCheck = inLevel.filter((m) => m.verdict === "확인").length;
   const pending = inLevel.filter((m) => m.verdict === "미정").length;
   const hidden = inLevel.length - possible - toCheck - pending;
 
-  const toggle = (id: Interest) =>
-    setPicked(picked.includes(id) ? picked.filter((i) => i !== id) : [...picked, id]);
+  const toggle = (id: Group) =>
+    setPicked(picked.includes(id) ? picked.filter((g) => g !== id) : [...picked, id]);
 
   return (
     <div className="pb-24">
       <header className="sticky top-0 z-40 bg-white px-5 pt-14 pb-3">
-        <h1 className="text-2xl font-bold">혜택</h1>
-        <p className="text-sm text-toss-gray-500 mt-1">국가, 서울시, 자치구로 나눠 본 청년 혜택이에요</p>
+        <h1 className="text-2xl font-bold">정책</h1>
+        <p className="text-sm text-toss-gray-500 mt-1 break-keep">대학생, 창업, 도전하는 청년을 위한 정책을 국가, 서울시, 자치구로 나눠 봤어요</p>
 
         <div className="flex gap-1 mt-4 p-1 rounded-xl bg-toss-gray-100" role="tablist">
           {LEVELS.map((l) => (
@@ -76,16 +81,16 @@ export default function ProgramsPage() {
           >
             전체
           </button>
-          {INTERESTS.map((i) => (
+          {GROUPS.map((g) => (
             <button
-              key={i.id}
-              aria-pressed={picked.includes(i.id)}
-              onClick={() => toggle(i.id)}
+              key={g.id}
+              aria-pressed={picked.includes(g.id)}
+              onClick={() => toggle(g.id)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-sm transition-colors ${
-                picked.includes(i.id) ? "bg-toss-blue text-white font-semibold" : "bg-toss-gray-100 text-toss-gray-700"
+                picked.includes(g.id) ? "bg-toss-blue text-white font-semibold" : "bg-toss-gray-100 text-toss-gray-700"
               }`}
             >
-              {i.label}
+              {g.label}
             </button>
           ))}
         </div>
@@ -130,7 +135,7 @@ export default function ProgramsPage() {
             shown.map((m) => <ProgramCard key={m.program.id} match={m} />)
           ) : (
             <div className="flex flex-col items-center py-16 text-toss-gray-500">
-              <p className="text-base font-medium">조건에 맞는 혜택이 없어요</p>
+              <p className="text-base font-medium">조건에 맞는 정책이 없어요</p>
               <p className="text-sm mt-1">분류를 바꾸거나 내 조건을 확인해 보세요</p>
             </div>
           )}

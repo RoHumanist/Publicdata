@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const tabs = [
   { href: "/", label: "홈", icon: HomeIcon },
-  { href: "/programs", label: "혜택", icon: GiftIcon },
+  { href: "/programs", label: "정책", icon: GiftIcon },
   { href: "/settings", label: "내 조건", icon: UserIcon },
 ] as const;
 
