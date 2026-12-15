@@ -86,14 +86,25 @@ export function matchProgram(p: Program, profile: UserProfile, today: string): P
   }
 
   // 사는 곳
-  if (r.seoul || r.district) {
+  if (r.seoul || r.district || r.districtPreferred) {
     if (!known("where")) ask("where");
     else {
       if (r.seoul && !profile.livesInSeoul) reasons.push("서울 거주자 대상");
+      // 구민을 우대하거나 우선 선발하는 제도는 다른 곳에 살아도 "불가"로 두지 않는다
+      if (r.districtPreferred && !(profile.livesInSeoul && profile.district === r.districtPreferred)) {
+        checks.push(`${r.districtPreferred} 주민을 우선합니다. 다른 곳에 살면 참여할 수 있는지 확인이 필요합니다`);
+      }
       if (r.district) {
-        if (!profile.livesInSeoul) reasons.push(`${r.district} 거주자 대상`);
-        else if (!profile.district) checks.push(`${r.district} 거주자 대상입니다. 내 조건에 사는 구를 넣으면 판정합니다`);
-        else if (profile.district !== r.district) reasons.push(`${r.district} 거주자 대상`);
+        const lives = profile.livesInSeoul && profile.district === r.district;
+        if (profile.livesInSeoul && !profile.district) {
+          checks.push(`${r.district} 거주자 대상입니다. 내 조건에 사는 구를 넣으면 판정합니다`);
+        } else if (!lives && r.districtOrSchool) {
+          // 그 구에 살지 않아도 그 구 안의 학교에 다니면 해당하는 제도
+          if (!known("work")) ask("work");
+          else if (profile.work === "학생") {
+            checks.push(`${r.district}에 살지 않으면 ${r.district} 안의 고등학교나 대학교에 다니는 경우에만 해당합니다`);
+          } else reasons.push(`${r.district} 거주자 또는 ${r.district} 안의 학교 재학생 대상`);
+        } else if (!lives) reasons.push(`${r.district} 거주자 대상`);
       }
     }
   }
@@ -161,7 +172,7 @@ export function matchProgram(p: Program, profile: UserProfile, today: string): P
       if (r.workMaybe?.includes(profile.work)) {
         checks.push(
           profile.work === "학생"
-            ? "학생은 졸업을 앞두었는지 등에 따라 해당 여부가 달라집니다"
+            ? "학생은 미취업자로 보는지, 졸업을 앞두었는지에 따라 해당 여부가 달라집니다"
             : "일하는 시간과 기간에 따라 해당 여부가 달라집니다"
         );
       } else {
@@ -186,8 +197,8 @@ export function matchProgram(p: Program, profile: UserProfile, today: string): P
   }
 
   if (p.manual) checks.unshift(p.manual);
-  // 정부24 레코드는 공식 누리집보다 늦게 바뀔 수 있어 "해당 가능"으로 올리지 않는다.
-  if (p.source === "정부24") {
+  // 정부24 레코드는 공식 누리집보다 늦게 바뀔 수 있어, 공식 누리집과 대조하지 못한 제도는 "해당 가능"으로 올리지 않는다.
+  if (p.source === "정부24" && !p.officialAt) {
     checks.push("정부24에 등록된 내용으로 고른 제도예요. 세부 자격은 공식 페이지에서 확인해야 해요");
   }
 

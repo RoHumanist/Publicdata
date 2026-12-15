@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useProfile } from "@/lib/filter-context";
-import { DISTRICTS, GOV24_FETCHED_AT, PROGRAMS, PROGRAMS_CHECKED_AT } from "@/lib/programs";
+import { DISTRICTS, PROGRAMS, SOURCE_NOTE } from "@/lib/programs";
 import { matchPrograms } from "@/lib/match-programs";
 import { INTERESTS } from "@/lib/interests";
 import type { Interest, ProgramLevel } from "@/types/program";
@@ -121,8 +121,8 @@ export default function ProgramsPage() {
 
           {level === "자치구" && (
             <div className="mx-4 mb-3 p-3 rounded-xl bg-toss-gray-100 text-sm text-toss-gray-700 break-keep">
-              자치구는 {DISTRICTS.join(", ")}만 다뤄요. 강남구는 구청 누리집에서, 서초구와 송파구, 마포구는
-              정부24에서 가져온 제도예요.
+              자치구는 {DISTRICTS.join(", ")}만 다뤄요. 강남구, 서초구, 송파구는 구청 누리집에서 조사했고,
+              마포구는 정부24에 등록된 제도를 구청 공고와 대조했어요.
             </div>
           )}
 
@@ -145,9 +145,8 @@ export default function ProgramsPage() {
           </div>
 
           <p className="px-5 pt-4 text-xs text-toss-gray-500 leading-relaxed break-keep">
-            답한 조건으로 거른 결과예요. 최종 자격은 공고문과 담당 기관에서 확인해야 해요. 제도 내용은{" "}
-            {PROGRAMS_CHECKED_AT}에 공식 누리집에서 확인한 것과 {GOV24_FETCHED_AT}에 정부24에서 가져온 것이고,
-            그 뒤에 바뀌었을 수 있어요.
+            답한 조건으로 거른 결과예요. 최종 자격은 공고문과 담당 기관에서 확인해야 해요. {SOURCE_NOTE} 그 뒤에
+            바뀌었을 수 있어요.
           </p>
         </>
       )}

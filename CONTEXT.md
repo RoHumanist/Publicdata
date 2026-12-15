@@ -18,6 +18,14 @@
 
 ## ② 현재 상태 (AS-IS)
 
+### 2026-12-14 갱신: 정부24 25건을 공식 누리집과 대조하고 강남·서초·송파 구청 제도 25개를 더했다 (브랜치 `claude/curation-261210`, 운영 반영 전)
+
+- 제도는 107개다. 직접 조사 57개(`programs.json` 61개에서 관악구 3건과 `p60`을 화면에서 뺌), 정부24 25개(`programs-gov24.json`), 구청 조사 25개(`programs-districts.json`). 자치구는 31개(강남 12, 서초 10, 송파 7, 마포 2)다.
+- 정부24 25건 중 24건은 공식 누리집과 대조해 고쳤고(`officialAt`), 직접 조사한 제도와 같이 판정한다. 대조하지 못한 1건(햇살론유스)만 "확인 필요"까지 판정한다.
+- 구청 조사 제도는 `scripts/build-districts.py`가 만든다. 조사 원문은 personal-projects `1_프로젝트/공공_혜택/자료/aside_조사원문_261214_강남.md`, `_서초.md`, `_송파.md`다.
+- 데이터를 다시 만드는 법: `python -X utf8 scripts/build-gov24.py`(정부24 API, 키는 `.env.local`), `python -X utf8 scripts/build-districts.py <자료 폴더>`, `python -X utf8 scripts/build-programs.py <지원제도_261210.json>`, `python -X utf8 scripts/check-stories.py`(사례 검사).
+- 아래 2026-12-11 갱신 (2)의 "제도는 83개", "정부24 제도는 확인 필요까지만 판정"은 이 항목으로 바뀌었다. 자세한 내용은 `CHANGELOG.md`의 2026-12-14 항목에 있다.
+
 ### 2026-12-11 갱신 (2): 청약 중심에서 청년 혜택 큐레이션으로 바꿨다 (브랜치 `claude/curation-261210`, 운영 반영 전)
 
 - Shawn 지시(2026-12-11): "청약 말고 청년에게 맞는 것들을 큐레이션 하는 식으로 앱을 바꿔줘." 첫 화면에서 다른 청년이 받는 혜택을 구체적으로 보여 주고, 관심사를 묻고, 그 관심사의 혜택을 보여 주고, 정보를 받으면서 맞는 데이터를 전하는 것이 목표다. 원문 전체는 `CHANGELOG.md`에 있다.

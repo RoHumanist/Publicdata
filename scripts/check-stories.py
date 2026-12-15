@@ -19,7 +19,7 @@ def nums(text: str) -> set:
 
 def main() -> None:
     programs = {}
-    for path in ("src/data/programs.json", "src/data/programs-gov24.json"):
+    for path in ("src/data/programs.json", "src/data/programs-gov24.json", "src/data/programs-districts.json"):
         for p in json.load(open(path, encoding="utf-8")):
             programs[p["id"]] = p
     stories = json.load(open("src/data/stories.json", encoding="utf-8"))

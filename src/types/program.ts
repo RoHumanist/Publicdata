@@ -36,6 +36,8 @@ export interface ProgramRule {
   neverOwned?: boolean; // 주택을 소유한 적이 없을 것
   seoul?: boolean; // 서울 거주
   district?: string; // 특정 자치구 거주
+  districtOrSchool?: boolean; // 그 구에 살지 않아도 그 구 안의 학교에 다니면 해당
+  districtPreferred?: string; // 그 구 주민을 우대하거나 우선 선발하는 제도. 다른 곳에 살면 "확인 필요"로 둔다
   solo?: boolean; // 1인 가구
   housing?: Housing[]; // 지금 사는 형태
   depositMax?: number; // 지금 사는 집 보증금 상한
@@ -74,4 +76,11 @@ export interface Program {
   /** 정부24 API에서 가져온 제도. 값이 없으면 공식 누리집을 직접 읽어 정리한 제도다. */
   source?: "정부24";
   sourceUpdated?: string; // 정부24 레코드가 마지막으로 수정된 날
+  /**
+   * 정부24에서 가져온 제도를 운영 기관의 공식 누리집과 대조한 날.
+   * 값이 있으면 직접 조사한 제도와 같이 판정하고, 없으면 "확인 필요"까지만 판정한다.
+   */
+  officialAt?: string;
+  /** 이 제도가 대신하는 옛 제도의 id. 구청 누리집에서 다시 확인한 내용이 서울시 포털에서 옮긴 내용을 대신할 때 쓴다. */
+  replaces?: string;
 }

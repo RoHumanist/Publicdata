@@ -27,7 +27,7 @@ export default function ProgramCard({ match }: { match: ProgramMatch }) {
   const { program: p, verdict, reasons, checks, asks, live } = match;
 
   // 정부24에서 가져온 제도는 걸리는 조건이 없어도 "확인"까지만 판정한다. 그때는 말을 따로 쓴다.
-  const sourceOnly = verdict === "확인" && p.source === "정부24" && checks.length === 1;
+  const sourceOnly = verdict === "확인" && p.source === "정부24" && !p.officialAt && checks.length === 1;
 
   const period =
     p.opens && p.deadline
@@ -139,11 +139,11 @@ export default function ProgramCard({ match }: { match: ProgramMatch }) {
             ))}
           </div>
           <p className="text-xs text-toss-gray-500 break-keep">
-            {p.source === "정부24"
+            {p.source === "정부24" && !p.officialAt
               ? `정부24 공공서비스 정보를 ${p.checkedAt}에 가져온 내용이에요${
                   p.sourceUpdated ? ` (정부24 수정일 ${p.sourceUpdated})` : ""
                 }. 공식 누리집과 다를 수 있어요.`
-              : `${p.checkedAt}에 공식 페이지에서 확인한 내용이에요.`}
+              : `${p.officialAt ?? p.checkedAt}에 공식 페이지에서 확인한 내용이에요.`}
           </p>
         </div>
       )}

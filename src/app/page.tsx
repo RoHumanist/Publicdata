@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useProfile } from "@/lib/filter-context";
-import { GOV24_FETCHED_AT, PROGRAMS, PROGRAMS_CHECKED_AT } from "@/lib/programs";
+import { PROGRAMS, SOURCE_NOTE } from "@/lib/programs";
 import { LIVE_ORDER, matchPrograms } from "@/lib/match-programs";
 import { INTERESTS, INTEREST_LABEL } from "@/lib/interests";
 import { STORIES, type Story } from "@/lib/stories";
@@ -242,8 +242,7 @@ export default function Home() {
       </div>
 
       <p className="px-5 pt-8 text-xs text-toss-gray-500 leading-relaxed break-keep">
-        답한 내용은 이 기기에만 저장돼요. 최종 자격은 공고문과 담당 기관에서 확인해야 해요. 제도 내용은{" "}
-        {PROGRAMS_CHECKED_AT}에 공식 누리집에서 확인한 것과 {GOV24_FETCHED_AT}에 정부24에서 가져온 것이에요.
+        답한 내용은 이 기기에만 저장돼요. 최종 자격은 공고문과 담당 기관에서 확인해야 해요. {SOURCE_NOTE}
       </p>
       <BottomNav />
     </div>
