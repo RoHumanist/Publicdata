@@ -936,12 +936,20 @@
   "level": "국가",
   "need": "창업 자금",
   "agency": "중소벤처기업부",
-  "benefit": "시제품 제작과 마케팅에 쓰는 사업화 자금(평균 0.5억원), 창업 프로그램(MVP 제작, 멘토링)",
+  "benefit": "창업 사업화에 쓰는 자금 평균 0.4억원(2026년 공고 기준, 자기부담 없음)과 창업 프로그램. 1단계에서 사업화 준비 자금 20백만원을 받고, 평가 결과에 따라 50% 내외가 추가 지원을 받습니다",
   "target": "예비창업자",
-  "how": "온라인 신청. 접수 창업진흥원 예비창업실. 문의 창업진흥원 예비초기팀 044-410-1802",
-  "status": "기타",
-  "statusText": "신청기한: 공고 확인",
+  "how": "K-Startup 누리집(www.k-startup.go.kr)에서 온라인 신청. 문의 창업진흥원 예비재도전실 044-410-1803, 시스템 문의 1357",
+  "status": "마감",
+  "statusText": "2026년 접수는 2026. 3. 6. ~ 3. 26.에 끝났습니다. 2027년 모집 공고는 아직 올라오지 않았습니다",
   "links": [
+   {
+    "label": "K-Startup 사업안내",
+    "url": "https://www.k-startup.go.kr/web/contents/webCMRCZN.do?schM=view&id=170001"
+   },
+   {
+    "label": "2026년 모집 공고",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176458"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999241&bnefType=all&svcId=999000000074"
@@ -949,10 +957,13 @@
   ],
   "checkedAt": "2026-12-15",
   "rule": {},
-  "notes": [],
+  "notes": [
+   "사업안내 페이지에는 사업화자금이 최대 0.8억원이라고 적혀 있어 2026년 공고의 평균 금액과 표현이 다릅니다."
+  ],
   "source": "정부24",
   "sourceUpdated": "2026-11-13",
-  "manual": "예비창업자가 대상이고 서류평가와 발표평가를 거쳐 선정합니다. 모집 시기와 세부 자격은 그해 공고문에 있습니다."
+  "manual": "신청자 명의의 사업자등록증이 없고 법인의 대표권도 없는 예비창업자가 대상입니다. 서류평가, 인큐베이팅, 발표평가의 3단계로 선정합니다.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-B55273500013",
@@ -960,12 +971,20 @@
   "level": "국가",
   "need": "창업 자금",
   "agency": "창업진흥원",
-  "benefit": "사업화 자금 최대 1억원과 투자유치, 시장진입, 실증검증 프로그램",
+  "benefit": "사업화 자금 최대 1억원(일반형과 투자연계형, 2026년 일반형 공고는 평균 0.5억원 내외), 딥테크 분야는 최대 1.5억원. 주관기관별 창업 프로그램(시장진입, 초기 투자유치, 실증검증)",
   "target": "창업 후 3년 이내 초기창업기업",
-  "how": "온라인 신청. 문의 초기도약실 044-410-1864",
-  "status": "기타",
-  "statusText": "신청기한: 세부사항은 모집공고문 참조",
+  "how": "K-Startup 누리집(www.k-startup.go.kr)에서 온라인 신청. 문의 창업진흥원 초기도약실 044-410-1831, 시스템 문의 1357",
+  "status": "마감",
+  "statusText": "2026년 일반형 접수는 2026. 1. 23. ~ 2. 13.에, 딥테크 특화형은 1. 6. ~ 1. 27.에 끝났습니다. 2027년 창업기업 모집 일정은 아직 공지되지 않았습니다",
   "links": [
+   {
+    "label": "K-Startup 사업안내",
+    "url": "https://www.k-startup.go.kr/web/contents/webCMRCZN.do?schM=view&id=170002"
+   },
+   {
+    "label": "2026년 일반형 모집 공고",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176019"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150417&bnefType=all&svcId=B55273500013"
@@ -976,7 +995,8 @@
   "notes": [],
   "source": "정부24",
   "sourceUpdated": "2026-10-27",
-  "manual": "창업한 지 3년 이내인 초기창업기업이 대상입니다. 모집 시기와 세부 자격은 그해 공고문에 있습니다."
+  "manual": "업력 3년 이내 초기창업기업이 대상입니다. 총사업비의 일부는 자기부담입니다(정부지원 비율은 사업장 소재지에 따라 70~90% 이하). 창업기업 본점 소재지 권역의 주관기관 1곳을 골라 신청합니다.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-B55400900023",
@@ -984,12 +1004,20 @@
   "level": "국가",
   "need": "창업 자금",
   "agency": "중소벤처기업진흥공단",
-  "benefit": "사업화 지원금 최대 1억원(총 사업비의 70% 이하). 창업 사무 공간과 시제품 제작 장비, 창업 교육과 1:1 코칭, 졸업 후 5년간 후속 지원",
+  "benefit": "사업화 자금 평균 0.7억원, 최대 1억원(총사업비의 70% 이하이고 30% 이상은 자기부담). 사관학교 안의 창업준비 공간, 창업교육과 1:1 맞춤형 코칭, 제품개발 기술과 장비 지원, 졸업 후 후속지원 연계",
   "target": "39세 이하인 자로서, 창업 후 3년 이내 창업기업의 대표자",
-  "how": "온라인 신청. 문의 창업지원처 055-751-9241",
-  "status": "기타",
-  "statusText": "신청기한: 매년 1월 중 K-Startup 홈페이지를 통해 모집공고 게시",
+  "how": "K-Startup 누리집(www.k-startup.go.kr)에서 온라인 신청. 문의 중소벤처기업진흥공단 창업지원처 창업운영팀 055-751-9241",
+  "status": "마감",
+  "statusText": "2026년 기본과정 접수는 2026. 1. 30. ~ 2. 13.에 끝났습니다. 다음 기수 모집 공고는 아직 올라오지 않았습니다",
   "links": [
+   {
+    "label": "2026년 기본과정 모집 공고",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?pbancClssCd=PBC010&pbancSn=176107&schM=view"
+   },
+   {
+    "label": "청년창업사관학교",
+    "url": "https://start.kosmes.or.kr/yh_ysi010_001.do"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002250&bnefType=all&svcId=B55400900023"
@@ -999,10 +1027,14 @@
   "rule": {
    "ageMax": 39
   },
-  "notes": [],
+  "notes": [
+   "주민등록등본의 주소지가 속한 권역의 청년창업사관학교 1곳에만 신청할 수 있습니다.",
+   "선정되면 협약이 끝난 다음 해부터 5년간 이력관리 요청에 응해야 합니다."
+  ],
   "source": "정부24",
   "sourceUpdated": "2026-06-22",
-  "manual": "창업한 지 3년 이내인 기업의 대표자여야 합니다. 매년 1월쯤 K-Startup 누리집에 모집 공고가 올라옵니다."
+  "manual": "39세 이하이고 창업 후 3년 이내인 기업의 대표자가 기본 대상입니다. 예비창업자도 신청할 수 있지만 최종 합격 후 협약일 전까지 사업자등록을 마쳐야 합니다. 경험창업자는 창업 후 7년 이내까지 신청할 수 있습니다.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-142000000099",
@@ -1010,12 +1042,20 @@
   "level": "국가",
   "need": "창업 융자와 보증",
   "agency": "중소벤처기업부",
-  "benefit": "연 2.5% 고정금리 융자. 기업당 최대 1억원(제조업과 지역특화산업은 2억원). 시설자금은 10년 이내, 운전자금은 6년 이내",
+  "benefit": "연 2.5% 고정금리 융자(직접대출). 기업당 최대 1억원 이내(제조업과 중점지원분야 영위기업은 2억원 이내). 시설자금은 10년 이내, 운전자금은 6년 이내",
   "target": "○ 대표자가 만 39세 이하로 사업 개시일로부터 3년 미만(신청, 접수일 기준)인 중소기업 및 창업을 준비 중인 자(최종 융자 시점에는 사업자등록 필요)",
-  "how": "온라인 신청. 접수 중소벤처기업진흥공단. 문의 중소벤처기업진흥공단 창업지원처 055-751-9836",
+  "how": "중소벤처기업진흥공단 누리집(www.kosmes.or.kr)에서 융자 신청. 현장점검과 청년창업 평가위원회를 거쳐 선정. 문의 정책자금 안내콜센터 1811-3655, 중소기업통합콜센터 1357",
   "status": "기타",
-  "statusText": "신청기한: 접수기관 별 상이",
+  "statusText": "2026년은 1. 5.부터 예산이 소진될 때까지 받고, 지역본부와 지부별 상담 일정에 따라 운영합니다. 지금 예산이 남아 있는지는 미확인입니다. 2027년 1월 신청 일정은 추후 공지 예정입니다",
   "links": [
+   {
+    "label": "중소벤처기업진흥공단 청년전용창업자금",
+    "url": "https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI004M0.do"
+   },
+   {
+    "label": "중소벤처기업부 융자계획 공고",
+    "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072735&parentSeq=1072735"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=514311&bnefType=all&svcId=142000000099"
@@ -1026,11 +1066,13 @@
    "ageMax": 39
   },
   "notes": [
-   "최근 5년 안에 정책자금을 3회 이상 받은 기업 등은 융자 제한 대상입니다."
+   "최근 5년 이내에 정책자금을 3회 이상 지원받은 기업은 융자 제한 대상입니다.",
+   "중점지원분야는 혁신성장분야, 초격차·신산업 분야, 지역주력산업, 뿌리산업, 소재·부품·장비산업입니다."
   ],
   "source": "정부24",
   "sourceUpdated": "2026-11-13",
-  "manual": "대표자가 만 39세 이하이고 사업을 시작한 지 3년 미만인 중소기업이거나 창업을 준비 중이어야 합니다(융자를 받는 시점에는 사업자등록이 필요합니다)."
+  "manual": "대표자가 만 39세 이하이고 업력 3년 미만인 중소기업이거나 중소기업을 창업하는 사람이 대상입니다. 청년창업사관학교 참여 기업처럼 추천을 받은 우수 기업은 업력 7년 미만까지 가능합니다. 소상공인은 중점지원분야를 영위하는 경우에만 신청할 수 있습니다.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-142100000058",
@@ -1038,12 +1080,20 @@
   "level": "국가",
   "need": "창업 자금",
   "agency": "중소벤처기업부",
-  "benefit": "대학이 주관하는 사업화 자금과 창업 역량 강화 프로그램",
+  "benefit": "창업중심대학이 주관하는 사업화 자금(지역기반 유형의 최근 공고 기준 평균 0.5억원 내외, 최대 1억원)과 성장 프로그램. 예비창업자는 자기부담 없이 정부지원사업비 100%로 구성할 수 있습니다",
   "target": "예비 창업자 및 창업기업",
-  "how": "온라인 신청. 문의 창업진흥원 044-410-1811",
-  "status": "기타",
-  "statusText": "신청기한: 접수기관 별 상이",
+  "how": "K-Startup 누리집(www.k-startup.go.kr)에서 온라인 신청하고 권역 안의 창업중심대학 1곳을 고릅니다. 문의 창업진흥원 대학창업실 044-410-1811",
+  "status": "마감",
+  "statusText": "2026년 지역기반과 대학발 접수는 2026. 3. 3. ~ 3. 24.에 끝났습니다. 2027년 창업기업 모집은 2월 중에 공고할 예정이라고 적혀 있습니다",
   "links": [
+   {
+    "label": "K-Startup 사업안내",
+    "url": "https://www.k-startup.go.kr/web/contents/webCMRCZN.do?schM=view&id=170006"
+   },
+   {
+    "label": "2026년 지역기반 모집 공고",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176503"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150119&bnefType=all&svcId=142100000058"
@@ -1051,10 +1101,14 @@
   ],
   "checkedAt": "2026-12-15",
   "rule": {},
-  "notes": [],
+  "notes": [
+   "대학발 유형은 사업화 자금이 평균 7천만원, 최대 1.5억원입니다.",
+   "창업기업은 총사업비의 30% 이상을 자기부담으로 구성합니다."
+  ],
   "source": "정부24",
   "sourceUpdated": "2026-10-26",
-  "manual": "예비창업자와 창업기업이 대상이고 주관 기관별로 모집합니다. 금액과 자격은 그해 공고문에 있습니다."
+  "manual": "예비창업자와 업력 7년 이내 창업기업이 대상입니다. 창업기업의 소재지(예비창업자는 주소지)가 속한 권역의 창업중심대학에 신청합니다. 지역기반 유형은 만 39세 이하 청년을 우선(선정자의 60%) 선정합니다.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-B55369400013",
@@ -1062,23 +1116,31 @@
   "level": "국가",
   "need": "창업 융자와 보증",
   "agency": "기술보증기금",
-  "benefit": "청년창업기업이 사업 운영 자금을 빌릴 때 기술보증기금이 보증",
+  "benefit": "청년창업기업의 운전자금, 사업장 임차자금, 시설자금 대출에 기술보증기금이 보증. 보증금액 3억원 이내, 보증료 연 0.3% 고정요율, 부분보증비율 95%(창업 후 1년 이내 기업이나 보증금액 1억원 이하는 100% 적용 가능)",
   "target": "창업후 7년 이내 청년창업기업",
-  "how": "온라인 신청, 방문 신청. 문의 기술보증부 051-606-7472",
-  "status": "상시",
-  "statusText": "신청기한: 상시신청",
+  "how": "기술보증기금 누리집의 디지털지점이나 영업점에서 신청. 문의 기술보증기금 고객센터 1544-1120",
+  "status": "기타",
+  "statusText": "모집 기간이나 마감 표시가 없습니다. 상시 접수인지는 공식 누리집에서 확인하지 못했습니다",
   "links": [
+   {
+    "label": "기술보증기금 청년창업기업보증",
+    "url": "https://www.kibo.or.kr/main/work/work010602.do"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000923&bnefType=all&svcId=B55369400013"
    }
   ],
   "checkedAt": "2026-12-15",
-  "rule": {},
+  "rule": {
+   "ageMin": 17,
+   "ageMax": 39
+  },
   "notes": [],
   "source": "정부24",
   "sourceUpdated": "2025-11-27",
-  "manual": "창업한 지 7년 이내인 청년창업기업이 대상입니다. 청년으로 보는 나이와 보증 한도는 정부24에 적혀 있지 않습니다."
+  "manual": "경영주(실제경영자)가 만 17~39세인 기술창업기업이 대상입니다. 업력 기준은 공식 누리집 안에서 엇갈립니다(FAQ와 2026-11-19 보도자료는 창업 후 7년 이내, 상품 안내 페이지는 5년 이내). 신청 전에 확인하세요.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-B55252900212",
@@ -1114,12 +1176,16 @@
   "level": "국가",
   "need": "창업 교육과 자문",
   "agency": "창업진흥원",
-  "benefit": "누구나 들을 수 있는 창업 교육(창업에듀 누리집)",
+  "benefit": "(예비)창업자를 위한 온라인 창업교육 포털. 기업가정신, 창업준비, 창업실현, 성장전략 같은 창업 단계별 강좌를 무료로 제공",
   "target": "전국민",
-  "how": "온라인 신청. 문의 기업가정신팀 044-410-1964",
+  "how": "창업에듀 누리집에서 강좌를 골라 영상을 재생하면 자동으로 수강신청이 됩니다(패키지과정은 수강신청을 해야 진도율이 반영됩니다). 문의 창업진흥원 청년창업실 044-410-1953, 오류 문의 1357",
   "status": "상시",
   "statusText": "신청기한: 상시신청",
   "links": [
+   {
+    "label": "창업에듀",
+    "url": "https://www.k-startup.go.kr/edu/home/main/index"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150422&bnefType=all&svcId=B55273500017"
@@ -1127,22 +1193,37 @@
   ],
   "checkedAt": "2026-12-15",
   "rule": {},
-  "notes": [],
+  "notes": [
+   "나이, 소득, 거주 조건은 적혀 있지 않습니다. 수강에 회원가입이 필요한지는 확인하지 못했습니다."
+  ],
   "source": "정부24",
-  "sourceUpdated": "2026-10-27"
+  "sourceUpdated": "2026-10-27",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-B55273500019",
-  "name": "스타트업 온라인 법률지원",
+  "name": "스타트업 법률지원 (원스톱 지원센터)",
   "level": "국가",
   "need": "창업 교육과 자문",
   "agency": "창업진흥원",
-  "benefit": "창업 분야 전문 변호사의 비대면 법률 자문(의견서 등)",
+  "benefit": "스타트업 원스톱 지원센터 자문단 소속 변호사의 온라인 법률상담(심화상담). 지원기업별 최대 300만원, 신청 건별 최대 100만원 범위에서 지원하고 자문서를 받습니다",
   "target": "○ 신청대상 : 법률·규제애로가 있는 예비 창업자 또는 창업기업",
-  "how": "온라인 신청. 문의 원스톱지원실 044-410-1747",
-  "status": "상시",
-  "statusText": "신청기한: 상시신청",
+  "how": "K-Startup 누리집(www.k-startup.go.kr)의 원스톱 지원센터에서 온라인 상담을 신청(회원가입 필요). 문의 창업진흥원 원스톱지원실 044-410-1753",
+  "status": "마감",
+  "statusText": "2026년 심화상담은 예산이 소진되어 마감됐습니다. 상담은 2027년 1월에 다시 시작될 예정이라고 공지됐습니다. 일반상담은 2026. 12. 31.까지 모집합니다",
   "links": [
+   {
+    "label": "K-Startup 사업안내",
+    "url": "https://www.k-startup.go.kr/web/contents/webMNT_CNS.do?schM=view&id=170053"
+   },
+   {
+    "label": "2026년 공고",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176938"
+   },
+   {
+    "label": "스타트업 원스톱 지원센터",
+    "url": "https://www.k-startup.go.kr/onestop"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150424&bnefType=all&svcId=B55273500019"
@@ -1150,10 +1231,14 @@
   ],
   "checkedAt": "2026-12-15",
   "rule": {},
-  "notes": [],
+  "notes": [
+   "심화상담과 별도로 일반상담은 횟수와 금액 제한이 없습니다.",
+   "신산업 창업 분야 기업은 업력 10년 이내까지 지원할 수 있습니다."
+  ],
   "source": "정부24",
   "sourceUpdated": "2026-10-27",
-  "manual": "법률이나 규제 문제로 어려움이 있는 예비창업자와 창업기업이 대상입니다."
+  "manual": "기술창업 기반의 예비창업자와 창업기업이 대상입니다. 단순 카페 운영, 도·소매, 유통은 지원하지 않습니다.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-B55307700009",
@@ -1161,12 +1246,16 @@
   "level": "국가",
   "need": "창업 자금",
   "agency": "소상공인시장진흥공단",
-  "benefit": "예비창업자에게 보육 공간, 창업 프로그램, 사업화 자금, 후속 연계 지원을 묶어서 지원",
+  "benefit": "초기 창업활동자금 200만원, 최대 3천만원 안의 사업화자금, 권역별 보육공간(사무실), 멘토링과 교육, 투자 연계와 융자 지원. 전국 오디션에 오르면 상금 최대 1억원",
   "target": "예비창업자",
-  "how": "온라인 신청. 문의 로컬창업육성실 모두의창업TF 042-363-7738",
-  "status": "기타",
-  "statusText": "신청기한: 상세 공고는 소상공인24(http://www.sbiz24.kr) 참조",
+  "how": "모두의 창업 프로젝트 누리집(www.modoo.or.kr)에서 신청. 문의 중소기업 통합콜센터 1357",
+  "status": "마감",
+  "statusText": "2026년 1차(3. 26. ~ 5. 15.)와 2차(8. 20. ~ 9. 17.) 모집이 끝났습니다. 다음 모집은 아직 공지되지 않았습니다",
   "links": [
+   {
+    "label": "소상공인시장진흥공단 사업안내",
+    "url": "https://www.semas.or.kr/web/SUP01/SUP0122/SUP012201.kmdc"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001070&bnefType=all&svcId=B55307700009"
@@ -1174,10 +1263,14 @@
   ],
   "checkedAt": "2026-12-15",
   "rule": {},
-  "notes": [],
+  "notes": [
+   "신청 지역이 거주지일 필요는 없습니다.",
+   "신사업창업사관학교를 이은 사업입니다."
+  ],
   "source": "정부24",
   "sourceUpdated": "2026-11-09",
-  "manual": "예비창업자가 대상입니다. 상세 공고는 소상공인24(sbiz24.kr)에 올라옵니다."
+  "manual": "2026년 2차 공고의 로컬트랙은 예비창업자 또는 업력 7년 이내 기창업자가 대상이었습니다(1차는 예비창업자만). 다음 라운드에 오르면 사업자등록이 필요합니다.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-O00082800004",
@@ -1225,12 +1318,20 @@
   "level": "국가",
   "need": "창업 자금",
   "agency": "창업진흥원",
-  "benefit": "다시 창업하는 사람에게 사업화 자금 최대 100백만원 한도와 재창업 교육, 멘토링",
+  "benefit": "다시 창업하는 사람에게 사업화 자금 평균 0.67억원, 최대 1억원(총사업비의 75% 이하이고 25% 이상은 자기부담)과 심리치유, 실패원인분석, 맞춤형 멘토링, 투자연계",
   "target": "폐업사실 이력이 있는 예비 재창업자 또는 7년이내 재창업자",
-  "how": "온라인 신청. 문의 예비재도전실 044-410-1983",
-  "status": "기타",
-  "statusText": "신청기한: 세부사항은 모집공고문 참조",
+  "how": "K-Startup 누리집(www.k-startup.go.kr)에서 온라인 신청. 문의 창업진흥원 예비재도전실 044-410-1983",
+  "status": "마감",
+  "statusText": "2026년 접수는 본공고 2. 11. ~ 3. 4., 추경 공고 4. 17. ~ 5. 7.에 끝났습니다. 2027년 공고는 아직 없습니다",
   "links": [
+   {
+    "label": "K-Startup 사업안내",
+    "url": "https://www.k-startup.go.kr/web/contents/webCMRCZN.do?schM=view&id=170007"
+   },
+   {
+    "label": "2026년 모집 공고",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=175869"
+   },
    {
     "label": "정부24",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002185&bnefType=all&svcId=B55273500003"
@@ -1238,10 +1339,13 @@
   ],
   "checkedAt": "2026-12-15",
   "rule": {},
-  "notes": [],
+  "notes": [
+   "전체 지원 대상자의 40% 내외는 청년(2026년 공고 기준 1986. 2. 11. 이후 출생자)을 우선 선정합니다."
+  ],
   "source": "정부24",
   "sourceUpdated": "2026-10-27",
-  "manual": "폐업한 적이 있는 예비 재창업자나 재창업한 지 7년 이내인 사람이 대상입니다."
+  "manual": "폐업 이력이 있는 예비재창업자 또는 재창업한 지 7년 이내인 기업이 대상이고, 중소벤처기업진흥공단의 성실경영 평가를 통과해야 합니다.",
+  "officialAt": "2026-12-15"
  },
  {
   "id": "g-PTR000050831",

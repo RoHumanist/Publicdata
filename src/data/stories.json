@@ -1,6 +1,6 @@
 [
  { "program": "g-SD0000004508", "track": "student", "who": "서울 소재 대학 2학년", "detail": "학자금 지원 3구간", "gets": "등록금에서 연 600만원" },
- { "program": "g-999000000074", "track": "startup", "who": "아이디어만 있는 예비창업자", "detail": "예비창업패키지", "gets": "사업화 자금 평균 0.5억원" },
+ { "program": "g-999000000074", "track": "startup", "who": "아이디어만 있는 예비창업자", "detail": "예비창업패키지", "gets": "사업화 자금 평균 0.4억원" },
  { "program": "p41", "track": "challenge", "who": "서울에 사는 취업준비생", "detail": "졸업 뒤 미취업", "gets": "월 50만원씩 최대 6개월" },
  { "program": "g-B55252900212", "track": "student", "who": "창업을 준비하는 대학생", "detail": "창업기숙사, 1년 단위 입주", "gets": "기숙사비 무상" },
  { "program": "g-B55400900023", "track": "startup", "who": "창업 3년 이내 대표", "detail": "만 39세 이하, 청년창업사관학교", "gets": "사업화 지원금 최대 1억원" },
