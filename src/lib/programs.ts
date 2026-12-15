@@ -21,7 +21,8 @@ const REPLACED = new Set(ALL.map((p) => p.replaces).filter(Boolean));
 /**
  * programs.json: 2026-12-10에 공식 누리집을 직접 읽어 정리한 제도.
  * programs-gov24.json: 정부24 공공서비스(혜택) 정보 API에서 가져온 제도(scripts/build-gov24.py).
- * programs-districts.json: 2026-12-14에 강남구, 서초구, 송파구 구청 누리집에서 조사한 제도(scripts/build-districts.py).
+ * programs-districts.json: 2026-12-14에 강남구, 서초구, 송파구 구청 누리집에서 조사한 제도와
+ *   2026-12-15에 조사한 서울시·네 자치구의 청년 창업 제도(scripts/build-districts.py).
  */
 export const PROGRAMS: Program[] = ALL
   .filter(inScope)
@@ -37,11 +38,15 @@ export const GOV24_UNVERIFIED = (gov24 as Raw[]).filter((p) => !p.officialAt).le
 
 export const DISTRICTS_CHECKED_AT = (districts as Raw[]).reduce((a, p) => (p.checkedAt > a ? p.checkedAt : a), "");
 /** 공식 누리집을 확인한 날(겹치는 날은 한 번만) */
-const CHECKED_DATES = [...new Set([PROGRAMS_CHECKED_AT, GOV24_OFFICIAL_AT, DISTRICTS_CHECKED_AT].filter(Boolean))].sort();
+const CHECKED_DATES = [...new Set([
+  PROGRAMS_CHECKED_AT,
+  ...(gov24 as Raw[]).map((p) => p.officialAt ?? ""),
+  ...(districts as Raw[]).map((p) => p.checkedAt),
+].filter(Boolean))].sort();
 
 /** 화면 아래에 붙이는 출처 문장 */
 export const SOURCE_NOTE =
-  `제도 내용은 ${CHECKED_DATES.join("과 ")}에 공식 누리집에서 확인한 것이에요.` +
+  `제도 내용은 ${CHECKED_DATES.join(", ")}에 공식 누리집에서 확인한 것이에요.` +
   (GOV24_UNVERIFIED > 0
     ? ` 공식 누리집과 아직 대조하지 못한 ${GOV24_UNVERIFIED}건은 ${GOV24_FETCHED_AT}에 정부24에서 가져온 내용이라 "확인 필요"로 보여요.`
     : "");
