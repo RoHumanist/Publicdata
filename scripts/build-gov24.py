@@ -510,7 +510,7 @@ P = {
                               "(전문가) 자문서 제출", "신청자격* :기술창업기반 예비창업자 및 창업기업", "단순 카페 운영, 도·소매, 유통 등은 지원 불가",
                               "* 신산업 창업 분야 기업의 경우 업력 10년 이내 지원 가능",
                               "심화상담 예산이 소진되어 마감되었습니다. 모든 상담건은 2026년 12월 24일(목)까지 상담을 완료해야 합니다. 상담은 2027년 1월에 다시 시작될 예정입니다, 이제는 일반상담으로 신청해 주세요!",
-                              "별도 횟수, 금액 제한 없음", "* K-Startup 누리집 회원가입 후 신청 가능"]),
+                              "별도 횟수, 금액 제한 없음", "* K-Startup 누리집 회원가입 후 신청 가능", "접수기간 2026-03-27 ~ 2026-12-07 18:00"]),
     ),
     "B55307700009": dict(
         name="모두의창업 (로컬트랙)", level="국가", need="창업 자금",
@@ -549,7 +549,8 @@ P = {
                               "외식업(요리 및 카페·베이커리·디저트) 창업을 희망하는 서울시 거주 청년(만19세~39세, 신청일 기준)",
                               "※ 의무복무 제대군인 기간 가산 : 2년 이상 만 42세, 2년 미만 만 41세, 1년 미만 만 40세",
                               "신청일 기준 사업자등록 되어있는 업체(개인/법인)의 대표자",
-                              "접수기간 : 2026. 7. 6.(월) 10:00 ~ 8. 3.(월) 16:00"]),
+                              "접수기간 : 2026. 7. 6.(월) 10:00 ~ 8. 3.(월) 16:00",
+                              "2026년 2월 20일(금) 10:00 ~ 3월 9일(월) 16:00"]),
     ),
     "B55273500003": dict(
         name="재도전성공패키지", level="국가", need="창업 자금",
@@ -631,6 +632,32 @@ TARGET = {
 }
 for _sid, _text in TARGET.items():
     P[_sid]["target"] = _text
+
+
+# 일정과 준비물. 앱이 "지금 챙길 것"을 먼저 말하는 데 쓴다(src/lib/agenda.ts). 공식 누리집과 대조한 제도에만 적는다.
+# past는 지난 모집 기간, next는 (다음 일정이 시작하는 달 또는 None, 공식 문구에 있는 안내), prepare는 신청 전에 미리 갖춰야 하는 것이다.
+# 날짜의 월과 일은 그 제도의 인용문(official.quotes)이나 statusText에 있어야 한다(아래 main에서 검사한다).
+SCHEDULE = {
+    "999000000074": dict(past=[("2026-03-06", "2026-03-26")], prepare=["신청자 명의의 사업자등록이 없어야 해요(법인 대표도 아니어야 해요)"]),
+    "B55273500013": dict(past=[("2026-01-23", "2026-02-13")],
+                         prepare=["본점 소재지 권역의 주관기관 1곳을 골라 신청해요", "총사업비의 일부는 자기부담이에요"]),
+    "B55400900023": dict(past=[("2026-01-30", "2026-02-13")],
+                         prepare=["예비창업자는 최종 합격 후 협약일 전까지 사업자등록을 마쳐야 해요",
+                                  "주민등록등본의 주소지가 속한 권역의 사관학교 1곳에만 신청할 수 있어요",
+                                  "총사업비의 30% 이상은 자기부담이에요"]),
+    "142000000099": dict(next=("2027-01", "2027년 1월 신청 일정은 추후 공지 예정이에요")),
+    "142100000058": dict(past=[("2026-03-03", "2026-03-24")], next=("2027-02", "2027년 창업기업 모집은 2월 중에 공고할 예정이라고 적혀 있어요")),
+    "B55273500019": dict(past=[("2026-03-27", "2026-12-07")], next=("2027-01", "상담은 2027년 1월에 다시 시작될 예정이라고 공지됐어요"),
+                         prepare=["K-Startup 누리집 회원가입이 필요해요"]),
+    "B55307700009": dict(past=[("2026-03-26", "2026-05-15"), ("2026-08-20", "2026-09-17")]),
+    "O00082800004": dict(past=[("2026-02-20", "2026-03-09"), ("2026-07-06", "2026-08-03")],
+                         prepare=["신청일 기준으로 사업자등록이 없어야 해요", "신청일 기준으로 서울시에 주민등록이 있어야 해요"]),
+    "B55273500003": dict(past=[("2026-02-11", "2026-03-04")], prepare=["폐업 이력이 있어야 하고 성실경영 평가를 통과해야 해요"]),
+    "GES000000110": dict(past=[("2026-07-01", "2026-11-17")]),
+    "B55252900213": dict(next=("2027-01", "정기모집은 매년 1월(1학기), 7월(2학기) 예정이라고 안내되어 있어요")),
+    "O00086200001": dict(past=[("2026-02-26", "2026-03-11")]),
+    "O00087000001": dict(past=[("2026-06-15", "2026-06-24"), ("2026-09-16", "2026-10-02")]),
+}
 
 
 def read_key() -> str:
@@ -757,8 +784,29 @@ def main() -> None:
             for k in ("status", "statusText", "opens", "deadline", "how", "target"):
                 if k in cfg:
                     item[k] = cfg[k]
+        sch = SCHEDULE.get(sid)
+        if sch:
+            if not official:
+                sys.exit(f"{sid}: 공식 누리집과 대조하지 않은 제도에는 일정을 적지 않습니다")
+            seen = set(re.findall(r"\d+", " ".join(official["quotes"]) + " " + item["statusText"]))
+            next_from, next_note = sch.get("next", (None, ""))
+            for value in [x for period in sch.get("past", []) for x in period if x] + ([next_from + "-01"] if next_from else []):
+                y, m, day = value.split("-")
+                if not ({str(int(m)), m} & seen) or (value != (next_from or "") + "-01" and not ({str(int(day)), day} & seen)):
+                    sys.exit(f"{sid} {cfg['name']}: 일정 {value}의 월이나 일이 인용문과 statusText에 없습니다")
+            if sch.get("past"):
+                item["pastPeriods"] = [{**({"opens": a} if a else {}), "deadline": b} for a, b in sch["past"]]
+            if next_note:
+                item["nextNote"] = next_note
+            if next_from:
+                item["nextFrom"] = next_from
+            if sch.get("prepare"):
+                item["prepare"] = sch["prepare"]
         out.append(item)
 
+    unknown = set(SCHEDULE) - set(P)
+    if unknown:
+        sys.exit(f"SCHEDULE에 없는 서비스 ID가 있습니다: {sorted(unknown)}")
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     by = {}
     for p in out:

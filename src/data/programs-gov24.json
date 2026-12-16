@@ -20,7 +20,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=83660&bnefType=all&svcId=SD0000004508"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -58,7 +58,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=726472&bnefType=all&svcId=GES000000120"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -95,7 +95,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999061&bnefType=all&svcId=GES000000110"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -108,7 +108,13 @@
   ],
   "source": "정부24",
   "sourceUpdated": "2026-07-30",
-  "officialAt": "2026-12-14"
+  "officialAt": "2026-12-14",
+  "pastPeriods": [
+   {
+    "opens": "2026-07-01",
+    "deadline": "2026-11-17"
+   }
+  ]
  },
  {
   "id": "g-154300005045",
@@ -135,7 +141,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156146&bnefType=all&svcId=154300005045"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -170,7 +176,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2101408&bnefType=all&svcId=B55252900213"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -180,7 +186,9 @@
   "source": "정부24",
   "sourceUpdated": "2026-11-02",
   "manual": "학기마다 모집합니다(1학기 1월, 2학기 7월, 빈방이 생기면 수시 모집). 원격대학과 기술대학 재학생은 입주할 수 없습니다.",
-  "officialAt": "2026-12-14"
+  "officialAt": "2026-12-14",
+  "nextNote": "정기모집은 매년 1월(1학기), 7월(2학기) 예정이라고 안내되어 있어요",
+  "nextFrom": "2027-01"
  },
  {
   "id": "g-O00086200001",
@@ -203,7 +211,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000382&bnefType=all&svcId=O00086200001"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "district": "서초구",
    "work": [
@@ -216,7 +224,13 @@
   "source": "정부24",
   "sourceUpdated": "2026-11-09",
   "manual": "공고일 현재 서초구에 만 1년 이상 거주(주민등록 기준)한 가구의 학생으로, 다자녀 가구(두 자녀 이상)이거나 기준 중위소득 80% 이내여야 합니다.",
-  "officialAt": "2026-12-14"
+  "officialAt": "2026-12-14",
+  "pastPeriods": [
+   {
+    "opens": "2026-02-26",
+    "deadline": "2026-03-11"
+   }
+  ]
  },
  {
   "id": "g-O00087000001",
@@ -243,7 +257,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000407&bnefType=all&svcId=O00087000001"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "district": "송파구",
    "work": [
@@ -257,7 +271,17 @@
   "source": "정부24",
   "sourceUpdated": "2026-11-05",
   "manual": "공고일 기준 송파구에 연속 3년 이상 거주(주민등록 기준)해야 하고, 중위소득 100% 이내 가정이 대상입니다.",
-  "officialAt": "2026-12-14"
+  "officialAt": "2026-12-14",
+  "pastPeriods": [
+   {
+    "opens": "2026-06-15",
+    "deadline": "2026-06-24"
+   },
+   {
+    "opens": "2026-09-16",
+    "deadline": "2026-10-02"
+   }
+  ]
  },
  {
   "id": "g-149200005007",
@@ -280,7 +304,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&bnefType=all&svcId=149200005007"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 15,
    "ageMax": 69,
@@ -322,7 +346,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797590&bnefType=all&svcId=149200005006"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 15,
    "ageMax": 34,
@@ -368,7 +392,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149937&bnefType=all&svcId=149200005033"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 18,
    "ageMax": 34,
@@ -409,7 +433,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&bnefType=all&svcId=149200005023"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMax": 34
   },
@@ -441,7 +465,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=754680&bnefType=all&svcId=149200000026"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMax": 74
   },
@@ -474,7 +498,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004930&bnefType=all&svcId=611000000144"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "seoul": true,
    "ageMax": 39
@@ -508,7 +532,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128502&bnefType=all&svcId=313000000127"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "district": "마포구",
    "ageMin": 19,
@@ -551,7 +575,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149716&bnefType=all&svcId=313000000155"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "district": "마포구",
    "districtOrSchool": true
@@ -592,7 +616,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2182516&bnefType=all&svcId=B55370100044"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 19,
    "ageMax": 34
@@ -631,7 +655,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805494&bnefType=all&svcId=135200005013"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 15,
    "ageMax": 39,
@@ -665,7 +689,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000802&bnefType=all&svcId=B55370100009"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 19,
    "ageMax": 34,
@@ -700,7 +724,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2179116&bnefType=all&svcId=B55370100042"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 19,
    "ageMax": 34
@@ -736,7 +760,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143816&bnefType=all&svcId=161300000104"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 13
   },
@@ -770,7 +794,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2147893&bnefType=all&svcId=137100000239"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 18,
    "ageMax": 34
@@ -806,7 +830,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149917&bnefType=all&svcId=611000019625"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "seoul": true,
    "ageMin": 21,
@@ -845,7 +869,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2157916&bnefType=all&svcId=135200005045"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {},
   "notes": [
    "한 해에 1회만 신청할 수 있습니다.",
@@ -879,7 +903,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159263&bnefType=all&svcId=611000019640"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "seoul": true
   },
@@ -909,7 +933,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001196&bnefType=all&svcId=B27000100029"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 15,
    "ageMax": 29,
@@ -955,7 +979,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999241&bnefType=all&svcId=999000000074"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {},
   "notes": [
    "사업안내 페이지에는 사업화자금이 최대 0.8억원이라고 적혀 있어 2026년 공고의 평균 금액과 표현이 다릅니다."
@@ -963,7 +987,16 @@
   "source": "정부24",
   "sourceUpdated": "2026-11-13",
   "manual": "신청자 명의의 사업자등록증이 없고 법인의 대표권도 없는 예비창업자가 대상입니다. 서류평가, 인큐베이팅, 발표평가의 3단계로 선정합니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "pastPeriods": [
+   {
+    "opens": "2026-03-06",
+    "deadline": "2026-03-26"
+   }
+  ],
+  "prepare": [
+   "신청자 명의의 사업자등록이 없어야 해요(법인 대표도 아니어야 해요)"
+  ]
  },
  {
   "id": "g-B55273500013",
@@ -990,13 +1023,23 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150417&bnefType=all&svcId=B55273500013"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {},
   "notes": [],
   "source": "정부24",
   "sourceUpdated": "2026-10-27",
   "manual": "업력 3년 이내 초기창업기업이 대상입니다. 총사업비의 일부는 자기부담입니다(정부지원 비율은 사업장 소재지에 따라 70~90% 이하). 창업기업 본점 소재지 권역의 주관기관 1곳을 골라 신청합니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "pastPeriods": [
+   {
+    "opens": "2026-01-23",
+    "deadline": "2026-02-13"
+   }
+  ],
+  "prepare": [
+   "본점 소재지 권역의 주관기관 1곳을 골라 신청해요",
+   "총사업비의 일부는 자기부담이에요"
+  ]
  },
  {
   "id": "g-B55400900023",
@@ -1023,7 +1066,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002250&bnefType=all&svcId=B55400900023"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMax": 39
   },
@@ -1034,7 +1077,18 @@
   "source": "정부24",
   "sourceUpdated": "2026-06-22",
   "manual": "39세 이하이고 창업 후 3년 이내인 기업의 대표자가 기본 대상입니다. 예비창업자도 신청할 수 있지만 최종 합격 후 협약일 전까지 사업자등록을 마쳐야 합니다. 경험창업자는 창업 후 7년 이내까지 신청할 수 있습니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "pastPeriods": [
+   {
+    "opens": "2026-01-30",
+    "deadline": "2026-02-13"
+   }
+  ],
+  "prepare": [
+   "예비창업자는 최종 합격 후 협약일 전까지 사업자등록을 마쳐야 해요",
+   "주민등록등본의 주소지가 속한 권역의 사관학교 1곳에만 신청할 수 있어요",
+   "총사업비의 30% 이상은 자기부담이에요"
+  ]
  },
  {
   "id": "g-142000000099",
@@ -1061,7 +1115,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=514311&bnefType=all&svcId=142000000099"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMax": 39
   },
@@ -1072,7 +1126,9 @@
   "source": "정부24",
   "sourceUpdated": "2026-11-13",
   "manual": "대표자가 만 39세 이하이고 업력 3년 미만인 중소기업이거나 중소기업을 창업하는 사람이 대상입니다. 청년창업사관학교 참여 기업처럼 추천을 받은 우수 기업은 업력 7년 미만까지 가능합니다. 소상공인은 중점지원분야를 영위하는 경우에만 신청할 수 있습니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "nextNote": "2027년 1월 신청 일정은 추후 공지 예정이에요",
+  "nextFrom": "2027-01"
  },
  {
   "id": "g-142100000058",
@@ -1099,7 +1155,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150119&bnefType=all&svcId=142100000058"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {},
   "notes": [
    "대학발 유형은 사업화 자금이 평균 7천만원, 최대 1.5억원입니다.",
@@ -1108,7 +1164,15 @@
   "source": "정부24",
   "sourceUpdated": "2026-10-26",
   "manual": "예비창업자와 업력 7년 이내 창업기업이 대상입니다. 창업기업의 소재지(예비창업자는 주소지)가 속한 권역의 창업중심대학에 신청합니다. 지역기반 유형은 만 39세 이하 청년을 우선(선정자의 60%) 선정합니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "pastPeriods": [
+   {
+    "opens": "2026-03-03",
+    "deadline": "2026-03-24"
+   }
+  ],
+  "nextNote": "2027년 창업기업 모집은 2월 중에 공고할 예정이라고 적혀 있어요",
+  "nextFrom": "2027-02"
  },
  {
   "id": "g-B55369400013",
@@ -1131,7 +1195,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000923&bnefType=all&svcId=B55369400013"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMin": 17,
    "ageMax": 39
@@ -1159,7 +1223,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2101407&bnefType=all&svcId=B55252900212"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -1191,7 +1255,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150422&bnefType=all&svcId=B55273500017"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {},
   "notes": [
    "나이, 소득, 거주 조건은 적혀 있지 않습니다. 수강에 회원가입이 필요한지는 확인하지 못했습니다."
@@ -1229,7 +1293,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150424&bnefType=all&svcId=B55273500019"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {},
   "notes": [
    "심화상담과 별도로 일반상담은 횟수와 금액 제한이 없습니다.",
@@ -1238,7 +1302,18 @@
   "source": "정부24",
   "sourceUpdated": "2026-10-27",
   "manual": "기술창업 기반의 예비창업자와 창업기업이 대상입니다. 단순 카페 운영, 도·소매, 유통은 지원하지 않습니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "pastPeriods": [
+   {
+    "opens": "2026-03-27",
+    "deadline": "2026-12-07"
+   }
+  ],
+  "nextNote": "상담은 2027년 1월에 다시 시작될 예정이라고 공지됐어요",
+  "nextFrom": "2027-01",
+  "prepare": [
+   "K-Startup 누리집 회원가입이 필요해요"
+  ]
  },
  {
   "id": "g-B55307700009",
@@ -1261,7 +1336,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001070&bnefType=all&svcId=B55307700009"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {},
   "notes": [
    "신청 지역이 거주지일 필요는 없습니다.",
@@ -1270,7 +1345,17 @@
   "source": "정부24",
   "sourceUpdated": "2026-11-09",
   "manual": "2026년 2차 공고의 로컬트랙은 예비창업자 또는 업력 7년 이내 기창업자가 대상이었습니다(1차는 예비창업자만). 다음 라운드에 오르면 사업자등록이 필요합니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "pastPeriods": [
+   {
+    "opens": "2026-03-26",
+    "deadline": "2026-05-15"
+   },
+   {
+    "opens": "2026-08-20",
+    "deadline": "2026-09-17"
+   }
+  ]
  },
  {
   "id": "g-O00082800004",
@@ -1297,7 +1382,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000328&bnefType=all&svcId=O00082800004"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "seoul": true,
    "ageMin": 19,
@@ -1310,7 +1395,21 @@
   "source": "정부24",
   "sourceUpdated": "2026-10-21",
   "manual": "예비창업자만 신청할 수 있습니다. 신청일 기준 사업자등록이 되어 있는 업체의 대표자와 프렙 아카데미(옛 골목창업학교) 정규과정 교육생, 수료생은 제외됩니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "pastPeriods": [
+   {
+    "opens": "2026-02-20",
+    "deadline": "2026-03-09"
+   },
+   {
+    "opens": "2026-07-06",
+    "deadline": "2026-08-03"
+   }
+  ],
+  "prepare": [
+   "신청일 기준으로 사업자등록이 없어야 해요",
+   "신청일 기준으로 서울시에 주민등록이 있어야 해요"
+  ]
  },
  {
   "id": "g-B55273500003",
@@ -1337,7 +1436,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002185&bnefType=all&svcId=B55273500003"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {},
   "notes": [
    "전체 지원 대상자의 40% 내외는 청년(2026년 공고 기준 1986. 2. 11. 이후 출생자)을 우선 선정합니다."
@@ -1345,7 +1444,16 @@
   "source": "정부24",
   "sourceUpdated": "2026-10-27",
   "manual": "폐업 이력이 있는 예비재창업자 또는 재창업한 지 7년 이내인 기업이 대상이고, 중소벤처기업진흥공단의 성실경영 평가를 통과해야 합니다.",
-  "officialAt": "2026-12-15"
+  "officialAt": "2026-12-15",
+  "pastPeriods": [
+   {
+    "opens": "2026-02-11",
+    "deadline": "2026-03-04"
+   }
+  ],
+  "prepare": [
+   "폐업 이력이 있어야 하고 성실경영 평가를 통과해야 해요"
+  ]
  },
  {
   "id": "g-PTR000050831",
@@ -1364,7 +1472,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999042&bnefType=all&svcId=PTR000050831"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMax": 34
   },
@@ -1393,7 +1501,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999043&bnefType=all&svcId=B49000700017"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "ageMax": 34
   },
@@ -1421,7 +1529,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2147904&bnefType=all&svcId=611000019622"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "seoul": true,
    "ageMin": 19,
@@ -1454,7 +1562,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900001&bnefType=all&svcId=134200005002"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -1482,7 +1590,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=753368&bnefType=all&svcId=GES000000100"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -1515,7 +1623,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102701&bnefType=all&svcId=B55252900220"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"
@@ -1543,7 +1651,7 @@
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149036&bnefType=all&svcId=B55252900231"
    }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "rule": {
    "work": [
     "학생"

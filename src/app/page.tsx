@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useProfile } from "@/lib/filter-context";
 import { PROGRAMS, SOURCE_NOTE } from "@/lib/programs";
-import { LIVE_ORDER, matchPrograms } from "@/lib/match-programs";
+import { LIVE_ORDER, matchPrograms, todayKst } from "@/lib/match-programs";
+import { buildAgenda } from "@/lib/agenda";
 import { TRACKS, TRACK_PEOPLE } from "@/lib/tracks";
 import { STORIES, type Story } from "@/lib/stories";
 import { answerSummary, nextQuestion } from "@/lib/questions";
@@ -14,6 +15,7 @@ import BottomNav from "@/components/BottomNav";
 import StoryStrip from "@/components/StoryStrip";
 import QuestionCard from "@/components/QuestionCard";
 import ProgramCard from "@/components/ProgramCard";
+import AgendaSection from "@/components/AgendaSection";
 
 const COUNT = Object.fromEntries(
   TRACKS.map((t) => [t.id, PROGRAMS.filter((p) => p.tracks.includes(t.id)).length])
@@ -38,6 +40,8 @@ export default function Home() {
     () => all.filter((m) => m.program.tracks.some((t) => picked.includes(t))),
     [all, picked]
   );
+  // 챙길 일: 고른 갈래에서 신청 시기가 가까운 것. 사용자가 찾기 전에 먼저 보여 준다.
+  const agenda = useMemo(() => buildAgenda(mine, todayKst()), [mine]);
 
   // 화면을 옮길 곳. 상태가 화면에 반영된 뒤(effect)에 옮겨야 새로 생긴 구역의 위치가 맞다.
   const [jump, setJump] = useState<{ to: "feed" | "ask"; n: number } | null>(null);
@@ -161,6 +165,8 @@ export default function Home() {
                 조건을 알려 주면 받을 수 있는 것만 골라 드려요.
               </p>
             </section>
+
+            <AgendaSection items={agenda} />
 
             <section ref={ask} className="pt-6 scroll-mt-2">
               {summary.length > 0 && (

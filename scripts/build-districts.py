@@ -608,6 +608,34 @@ D = [
     ),
 ]
 
+# 일정과 준비물. 앱이 "지금 챙길 것"을 먼저 말하는 데 쓴다(src/lib/agenda.ts).
+# past는 지난 모집 기간(시작일을 확인하지 못했으면 None), next는 (다음 일정이 시작하는 달 또는 None, 공식 문구에 있는 안내),
+# prepare는 신청 전에 미리 갖춰야 하는 것이다. 모두 조사 원문의 그 제도 구간에 있는 내용만 적는다(날짜와 숫자는 아래에서 검사한다).
+SCHEDULE = {
+    "s-nextlocal": dict(past=[("2026-04-30", "2026-05-26")],
+                        next=("2027-03", "다음 기수는 2027년 3월 시작 예정이라고 공지됐어요"),
+                        prepare=["신청일 기준으로 서울시에 주민등록이 있어야 해요", "지역 자원을 활용한 사업 아이디어가 필요해요"]),
+    "s-alley-contest": dict(past=[("2026-05-06", "2026-05-26")],
+                            prepare=["예비창업가는 공고일 기준으로 서울시에 살아야 하고, 초기창업가는 사업장이 서울에 있어야 해요"]),
+    "s-localinseoul": dict(past=[("2026-04-20", "2026-05-14")]),
+    "s-cook-center": dict(past=[("2026-11-02", "2026-11-20")], prepare=["식품 분야의 제품이나 시제품이 있어야 해요"]),
+    "s-hub-gongdeok": dict(past=[("2026-10-01", "2026-10-16")], prepare=["신청일 기준으로 사업자등록을 마쳐야 해요"]),
+    "d-gn-nexthub": dict(past=[("2026-11-30", "2026-12-13")],
+                         next=("2027-02", "2027년에는 2월과 6월에 1개사씩, 11월에 5개사를 선발할 예정이라고 공지됐어요")),
+    "d-gn-startup-academy": dict(past=[("2026-08-03", "2026-08-28")]),
+    "d-sc-social-startup": dict(past=[("2026-01-23", "2026-02-13")], next=(None, "연 1회, 1월 중에 모집한다고 안내되어 있어요"),
+                                prepare=["서초구에 주민등록이 있거나, 서초구 안의 대학교에 다니거나, 서초구 안의 사업장에서 일하거나 운영해야 해요",
+                                         "지원금액의 10%는 자부담이에요"]),
+    "d-sp-ict-center": dict(past=[(None, "2026-12-13")], prepare=["주민등록등본", "사업자등록증(이미 창업한 경우, PDF)"]),
+    "d-mp-young-merchant": dict(past=[(None, "2026-05-04")], prepare=["공고일 기준으로 마포구에 주소가 있어야 해요", "신청서, 계획서, 증빙서류"]),
+    "d-mp-next-stage": dict(past=[("2026-09-14", "2026-10-06")], prepare=["참가신청서(PDF로 변환해 제출)"]),
+    "d-gn-schol": dict(past=[("2026-02-20", "2026-02-26")]),
+    "d-gn-intern": dict(past=[("2026-02-04", "2026-02-20"), ("2026-05-19", "2026-05-29")]),
+    "d-sc-intern": dict(past=[("2026-08-12", "2026-09-02")]),
+    "d-sc-winter": dict(past=[("2026-11-18", "2026-11-27")]),
+    "d-sp-intern": dict(next=("2027-05", "연 2회(5월, 11월) 모집한다고 안내되어 있어요")),
+}
+
 
 def digits(text: str) -> set:
     """숫자 묶음. 천 단위 쉼표만 지워서 2,156,880과 2156880을 같게 보고, "3,6,9,12월"은 따로 센다."""
@@ -637,17 +665,25 @@ def main() -> None:
         source = raw[gu].get(no)
         if source is None:
             sys.exit(f"{d['id']}: 원문에 {gu} {no}번 제도가 없습니다")
+        sch = SCHEDULE.get(d["id"], {})
+        next_from, next_note = sch.get("next", (None, ""))
         written = " ".join([d["name"], d["agency"], d["benefit"], d["target"], d["how"], d["statusText"],
-                            d.get("manual", ""), " ".join(d["notes"])])
-        missing = digits(written) - digits(source) - digits(d.get("extra", ""))
+                            d.get("manual", ""), " ".join(d["notes"]), next_note, " ".join(sch.get("prepare", []))])
+        known = digits(source) | digits(d.get("extra", ""))
+        missing = digits(written) - known
         if missing:
             bad.append(f"{d['id']} {d['name']}: 요약에 쓴 숫자가 원문({gu} {no}번)에 없습니다: {sorted(missing)}")
-        for key in ("opens", "deadline"):
-            if key in d:
-                y, m, day = d[key].split("-")
-                # 접수 날짜는 원문에 연, 월, 일이 모두 있어야 한다(연도는 두 자리로 적힌 곳도 있다)
-                if not ({str(int(m)), m} & digits(source)) or not ({str(int(day)), day} & digits(source)) or not ({y, y[2:]} & digits(source)):
-                    bad.append(f"{d['id']}: {key} {d[key]}가 원문에 없습니다")
+        dates = [(key, d[key]) for key in ("opens", "deadline") if key in d]
+        dates += [("past", x) for period in sch.get("past", []) for x in period if x]
+        for key, value in dates:
+            y, m, day = value.split("-")
+            # 접수 날짜는 원문에 연, 월, 일이 모두 있어야 한다(연도는 두 자리로 적힌 곳도 있다)
+            if not ({str(int(m)), m} & known) or not ({str(int(day)), day} & known) or not ({y, y[2:]} & known):
+                bad.append(f"{d['id']}: {key} {value}가 원문에 없습니다")
+        if next_from:
+            y, m = next_from.split("-")
+            if not ({y, y[2:]} & known) or not ({str(int(m)), m} & known):
+                bad.append(f"{d['id']}: 다음 일정 {next_from}이 원문에 없습니다")
         item = {
             "id": d["id"], "name": d["name"], "level": d.get("level", "자치구"), "need": d["need"],
             "agency": d["agency"], "benefit": d["benefit"], "target": d["target"], "how": d["how"],
@@ -658,8 +694,19 @@ def main() -> None:
         for key in ("manual", "opens", "deadline", "replaces"):
             if key in d:
                 item[key] = d[key]
+        if sch.get("past"):
+            item["pastPeriods"] = [{**({"opens": a} if a else {}), "deadline": b} for a, b in sch["past"]]
+        if next_note:
+            item["nextNote"] = next_note
+        if next_from:
+            item["nextFrom"] = next_from
+        if sch.get("prepare"):
+            item["prepare"] = sch["prepare"]
         out.append(item)
 
+    unknown = set(SCHEDULE) - seen
+    if unknown:
+        sys.exit(f"SCHEDULE에 없는 제도 id가 있습니다: {sorted(unknown)}")
     if bad:
         for line in bad:
             print("FAIL", line)
