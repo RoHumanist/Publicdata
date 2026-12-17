@@ -72,14 +72,14 @@ export default function SubscriptionCard({ result }: { result: MatchResult }) {
           </div>
           {nextDate && (
             <span className={`text-sm font-bold ${eligible ? "text-toss-blue" : "text-toss-gray-500"}`}>
-              {isApplying ? `접수중 · 마감 ${dDay(nextDate)}` : dDay(nextDate)}
+              {isApplying ? `접수중, 마감 ${dDay(nextDate)}` : dDay(nextDate)}
             </span>
           )}
         </div>
 
         {/* 단지명 + 지역 */}
         <h3 className="text-lg font-bold text-toss-black leading-tight">{sub.name}</h3>
-        <p className="text-sm text-toss-gray-500 mt-0.5">{sub.region} · {sub.totalUnits.toLocaleString()}세대</p>
+        <p className="text-sm text-toss-gray-500 mt-0.5">{sub.region}, {sub.totalUnits.toLocaleString()}세대</p>
 
         {/* 핵심 정보 그리드 */}
         <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-toss-gray-100">
@@ -113,7 +113,7 @@ export default function SubscriptionCard({ result }: { result: MatchResult }) {
         {!eligible && reasons.length > 0 && (
           <div className="mt-2.5 pt-2.5 border-t border-toss-gray-100">
             <p className="text-xs text-toss-gray-500">
-              {reasons.slice(0, 2).join(" · ")}
+              {reasons.slice(0, 2).join(", ")}
               {reasons.length > 2 && ` 외 ${reasons.length - 2}건`}
             </p>
           </div>

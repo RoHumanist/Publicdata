@@ -45,7 +45,7 @@ export function answerSummary(p: UserProfile): string[] {
   if (has("age")) out.push(`만 ${p.age}세`);
   if (has("where")) out.push(p.livesInSeoul ? (p.district ? `서울 ${p.district}` : "서울") : "서울 밖");
   if (has("work")) out.push(WORK_LABEL[p.work]);
-  if (has("home")) out.push(`${p.isSolo ? "혼자" : "함께"} · ${p.housing}`);
+  if (has("home")) out.push(p.isSolo ? "혼자 거주" : "함께 거주", p.housing);
   if (has("income")) out.push(`월 ${p.monthlyIncome.toLocaleString("ko-KR")}만원`);
   if (has("own")) out.push(p.isHomeless ? "무주택" : "주택 보유");
   if (has("account")) out.push(p.hasAccount ? "청약통장 있음" : "청약통장 없음");

@@ -53,10 +53,10 @@ export default function AgendaSection({ items }: { items: AgendaItem[] }) {
               {item.prepare.length > 0 && (
                 <div className="mt-2.5 p-3 rounded-xl bg-toss-gray-50">
                   <p className="text-xs font-semibold text-toss-gray-700">미리 준비할 것</p>
-                  <ul className="mt-1 space-y-1">
+                  <ul className="mt-1 space-y-1 list-disc pl-4 marker:text-toss-gray-500">
                     {item.prepare.map((text) => (
                       <li key={text} className="text-[13px] text-toss-gray-700 leading-relaxed break-keep">
-                        · {text}
+                        {text}
                       </li>
                     ))}
                   </ul>

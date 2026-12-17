@@ -51,14 +51,14 @@ const WORKS: { value: Work; label: string }[] = [
 
 const SUB_TYPES: { value: SubscriptionType; label: string; desc: string }[] = [
   { value: "민간분양", label: "민간분양", desc: "소득 무관, 통장잔액 기준" },
-  { value: "공공분양", label: "공공분양", desc: "소득·자산 기준, 저렴" },
+  { value: "공공분양", label: "공공분양", desc: "소득과 자산 기준, 저렴" },
   { value: "신혼희망타운", label: "신혼희망타운", desc: "신혼부부 대상" },
   { value: "청년특별공급", label: "청년주택", desc: "만 19~39세 미혼" },
   { value: "행복주택", label: "행복주택", desc: "청약통장 불필요" },
   { value: "국민임대", label: "국민임대", desc: "저소득 대상 임대" },
   { value: "장기전세", label: "장기전세", desc: "전세금으로 장기 거주" },
   { value: "오피스텔", label: "오피스텔", desc: "조건 거의 없음" },
-  { value: "무순위", label: "무순위·잔여", desc: "계약 취소분, 남은 세대" },
+  { value: "무순위", label: "무순위, 잔여", desc: "계약 취소분, 남은 세대" },
   { value: "민간임대", label: "민간임대", desc: "공공지원 민간임대 포함" },
 ];
 
@@ -233,7 +233,7 @@ export default function ProfileForm({ isOnboarding }: Props) {
       <Divider />
 
       {/* 소득/자산 */}
-      <Section title="소득 · 자산">
+      <Section title="소득과 자산">
         <Row label="월소득 (세전)">
           <NumberInput value={profile.monthlyIncome} onChange={(v) => update({ monthlyIncome: v })} suffix="만원" width="w-28" />
         </Row>

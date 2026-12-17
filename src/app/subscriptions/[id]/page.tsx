@@ -10,17 +10,17 @@ const STRATEGY: Record<SubscriptionType, { title: string; tips: string[] }> = {
   민간분양: {
     title: "민간분양 전략",
     tips: [
-      "가점제 vs 추첨제 확인 — 85㎡ 이하는 가점 75% + 추첨 25%",
+      "가점제와 추첨제 비율 확인: 85㎡ 이하는 가점 75%, 추첨 25%",
       "추첨제는 무주택이면 누구나 동일 확률, 가점 낮으면 추첨 노려보세요",
-      "예치금 기준 확인 — 서울 85㎡ 이하는 300만원, 초과는 500만원",
+      "예치금 기준 확인: 서울 85㎡ 이하는 300만원, 초과는 500만원",
       "1순위: 수도권 1년+ 거주, 청약통장 12개월+ 가입",
     ],
   },
   공공분양: {
     title: "공공분양 전략",
     tips: [
-      "소득·자산 기준이 핵심 — 도시근로자 월평균소득 대비 확인",
-      "특별공급 먼저 확인: 신혼·생애최초·다자녀 등 우선 기회",
+      "소득과 자산 기준이 핵심: 도시근로자 월평균소득 대비 확인",
+      "특별공급 먼저 확인: 신혼부부, 생애최초, 다자녀 등 우선 기회",
       "가점보다 자격 요건 충족이 중요",
       "사전청약 당첨 시 본청약까지 자격 유지 필수",
     ],
@@ -46,8 +46,8 @@ const STRATEGY: Record<SubscriptionType, { title: string; tips: string[] }> = {
   행복주택: {
     title: "행복주택 전략",
     tips: [
-      "청약통장 불필요 — 별도 신청",
-      "대학생·청년·신혼부부·고령자 등 대상별 자격 다름",
+      "청약통장 불필요, 별도 신청",
+      "대학생, 청년, 신혼부부, 고령자 등 대상별 자격 다름",
       "시세 60~80% 수준 임대료",
       "거주 기간 제한 있음 (청년 6년, 신혼 10년 등)",
     ],
@@ -67,16 +67,16 @@ const STRATEGY: Record<SubscriptionType, { title: string; tips: string[] }> = {
       "전세금만으로 장기 거주 (최대 20년)",
       "무주택세대구성원 대상",
       "주변 시세 80% 이하 전세금",
-      "소득 기준 없는 경우 많음 — 확인 필요",
+      "소득 기준 없는 경우 많음, 공고에서 확인 필요",
     ],
   },
   오피스텔: {
     title: "오피스텔 전략",
     tips: [
       "만 19세 이상 누구나 신청 가능 (주택 수 무관)",
-      "청약통장 불필요 — 추첨 100%",
-      "투자 목적 시 전매제한·세금 확인",
-      "실거주라면 전용면적·관리비 꼭 확인",
+      "청약통장 불필요, 추첨 100%",
+      "투자 목적이면 전매제한과 세금 확인",
+      "실거주라면 전용면적과 관리비 꼭 확인",
     ],
   },
   민간임대: {
@@ -88,7 +88,7 @@ const STRATEGY: Record<SubscriptionType, { title: string; tips: string[] }> = {
     ],
   },
   무순위: {
-    title: "무순위·잔여세대 확인할 것",
+    title: "무순위와 잔여세대 확인할 것",
     tips: [
       "계약 취소분이나 남은 세대를 다시 공급하는 공고입니다",
       "무주택 여부, 거주 지역 같은 신청 자격이 공고마다 다릅니다",
@@ -258,13 +258,13 @@ export default function SubscriptionDetail({
               <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-toss-gray-50">
                 <div>
                   <p className="font-semibold">
-                    {u.typeName ? `${u.typeName} · ` : ""}
+                    {u.typeName ? `${u.typeName}, ` : ""}
                     {u.area > 0 ? formatArea(u.area) : "면적 미확인"}
                   </p>
                   <p className="text-xs text-toss-gray-500 mt-0.5">
                     {u.count}세대
                     {u.specialCount !== undefined && u.generalCount !== undefined
-                      ? ` (일반 ${u.generalCount} · 특별 ${u.specialCount})`
+                      ? ` (일반 ${u.generalCount}, 특별 ${u.specialCount})`
                       : ""}
                   </p>
                 </div>

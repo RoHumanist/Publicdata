@@ -90,14 +90,14 @@ export default function ProgramCard({ match }: { match: ProgramMatch }) {
           {verdict === "미정" && (
             <p className="text-toss-gray-700 break-keep">
               <span className="font-semibold text-toss-gray-900">조건을 더 알려 주면 판정해요</span>
-              {" · "}
+              {": "}
               {asks.map((q) => QUESTIONS[q].short).join(", ")}
             </p>
           )}
           {verdict === "불가" && (
             <p className="text-toss-gray-700 break-keep">
               <span className="font-semibold text-toss-red">조건이 맞지 않아요</span>
-              {" · "}
+              {": "}
               {reasons.join(", ")}
             </p>
           )}

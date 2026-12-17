@@ -152,7 +152,7 @@ export default function Home() {
                   {similar.map((s) => (
                     <li key={s.program.id} className="p-3.5 rounded-2xl bg-toss-gray-50">
                       <p className="text-xs text-toss-gray-500 break-keep">
-                        {s.who} · {s.detail}
+                        {s.who}, {s.detail}
                       </p>
                       <p className="mt-1 text-[15px] font-bold text-toss-gray-900 break-keep">{s.gets}</p>
                       <p className="mt-0.5 text-xs text-toss-gray-700">{s.program.name}</p>
@@ -171,7 +171,7 @@ export default function Home() {
             <section ref={ask} className="pt-6 scroll-mt-2">
               {summary.length > 0 && (
                 <div className="px-5 pb-3 flex items-center gap-2">
-                  <p className="flex-1 min-w-0 text-sm text-toss-gray-700 truncate">{summary.join(" · ")}</p>
+                  <p className="flex-1 min-w-0 text-sm text-toss-gray-700 truncate">{summary.join(", ")}</p>
                   <Link href="/settings" className="shrink-0 text-sm font-semibold text-toss-blue">
                     고치기
                   </Link>

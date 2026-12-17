@@ -16,8 +16,8 @@ const FILTER_CHIPS: { value: "all" | "eligible" | SubscriptionType; label: strin
   { value: "민간분양", label: "민간분양" },
   { value: "공공분양", label: "공공분양" },
   { value: "신혼희망타운", label: "신혼희망타운" },
-  { value: "무순위", label: "무순위·잔여" },
-  { value: "오피스텔", label: "오피스텔·도시형" },
+  { value: "무순위", label: "무순위, 잔여" },
+  { value: "오피스텔", label: "오피스텔, 도시형" },
   { value: "민간임대", label: "민간임대" },
 ];
 
@@ -50,7 +50,7 @@ export default function SubscriptionsPage() {
         <p className="text-sm text-toss-gray-500 mt-1">
           {isLoading
             ? "불러오는 중..."
-            : `접수 예정·접수 중 ${allResults.length}건${isSample ? " (예시 데이터)" : ""}`}
+            : `접수 예정과 접수 중 ${allResults.length}건${isSample ? " (예시 데이터)" : ""}`}
         </p>
 
         {/* 필터 칩: 머리말과 같이 고정한다. 따로 고정하면 머리말 높이가 바뀔 때 칩이 머리말 밑으로 들어간다. */}
